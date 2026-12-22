@@ -1,0 +1,12 @@
+# Review against the current recommended Flutter/Dart lints before adoption.
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  errors:
+    # Treat selected issues as errors when appropriate for your team.
+    # avoid_print: error
+
+linter:
+  rules:
+    prefer_const_constructors: true
+    avoid_print: true

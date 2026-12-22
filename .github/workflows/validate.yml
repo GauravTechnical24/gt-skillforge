@@ -1,0 +1,20 @@
+name: validate
+on:
+  push:
+  pull_request:
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate skills and token budget
+        run: python3 scripts/validate.py .
+      - name: Installer smoke test
+        run: |
+          mkdir -p /tmp/proj
+          python3 scripts/install.py --packs core,react --tools agents,claude --instructions --templates --target /tmp/proj
+          test -f /tmp/proj/.agents/skills/nextjs/SKILL.md
+          test -f /tmp/proj/AGENTS.md
