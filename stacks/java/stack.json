@@ -1,0 +1,23 @@
+{
+  "title": "Java",
+  "category": "language",
+  "summary": "Java 21/25/27: records, sealed types, virtual threads, JUnit 5 and Testcontainers, Maven and Gradle builds.",
+  "verified": "2026-12-22",
+  "versions": [
+    "Java 25 is the current LTS; Java 27 GA 2026-09-15 (non-LTS, nine JEPs, four preview features)",
+    "Spring Boot 4 supports Java 17+ (21+ recommended, 25 supported)"
+  ],
+  "sources": [
+    "https://www.oracle.com/news/announcement/oracle-releases-java-27-2026-09-15/",
+    "https://openjdk.org/projects/jdk/"
+  ],
+  "prompts": [
+    "Refactor this class hierarchy to sealed interfaces and records.",
+    "Move blocking I/O to virtual threads safely."
+  ],
+  "pairs_with": [
+    "spring-boot",
+    "postgres",
+    "kotlin"
+  ]
+}

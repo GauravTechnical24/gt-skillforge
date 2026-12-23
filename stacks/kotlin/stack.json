@@ -1,0 +1,22 @@
+{
+  "title": "Kotlin (server and shared code)",
+  "category": "language",
+  "summary": "Kotlin 2.4/2.5: idioms, coroutines and Flow, Ktor servers, testing with runTest and Turbine.",
+  "verified": "2026-12-22",
+  "versions": [
+    "Kotlin 2.5.0 released 2026-12-02; 2.4 (2026-06-03) supported to 2027-12-03",
+    "K2 is the only compiler frontend from 2.4; context parameters stable in 2.4"
+  ],
+  "sources": [
+    "https://kotlinlang.org/docs/releases.html",
+    "https://kotlinlang.org/docs/whatsnew24.html"
+  ],
+  "prompts": [
+    "Convert this callback API to suspend functions and Flow.",
+    "Add a Ktor route with JWT auth and a testApplication test."
+  ],
+  "pairs_with": [
+    "android",
+    "spring-boot"
+  ]
+}

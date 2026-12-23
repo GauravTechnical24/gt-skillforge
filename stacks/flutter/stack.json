@@ -1,0 +1,27 @@
+{
+  "title": "Flutter and Dart",
+  "category": "mobile",
+  "summary": "Feature-first Flutter apps with Riverpod, Material 3 and adaptive layouts (phones, tablets, foldables), plus the full mobile delivery loop: discover, plan, build, test, perf, security, release.",
+  "verified": "2026-12-22",
+  "versions": [
+    "Flutter 3.50 / Dart 3.14",
+    "Android 17 = API 37; Play requires targetSdk 36 since 2026-08-31",
+    "Package versions are not pinned here: run `flutter pub add <pkg>` so pub.dev resolves the current one"
+  ],
+  "sources": [
+    "https://docs.flutter.dev/ai/agent-skills (official Flutter and Dart skills: github.com/flutter/agent-plugins, a good companion)",
+    "https://docs.flutter.dev/release/whats-new",
+    "https://developer.android.com/tools/agents/android-skills"
+  ],
+  "prompts": [
+    "Use mobile-discover to map this Flutter project, then propose a plan for a favourites feature.",
+    "Use mobile-feature: add offline-first notes with Riverpod and Drift, with tests.",
+    "Use mobile-release to prepare a Play and App Store release checklist."
+  ],
+  "pairs_with": [
+    "android",
+    "ios",
+    "firebase",
+    "supabase"
+  ]
+}

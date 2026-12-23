@@ -1,4 +1,4 @@
-# Verified version facts (snapshot 2026-12-21/22)
+# Verified version facts (snapshot 2026-12-21 to 2026-12-23)
 
 Re-verify before relying on any line. Sources are official release pages unless marked.
 
@@ -22,6 +22,17 @@ Re-verify before relying on any line. Sources are official release pages unless 
 | SQLite | 3.54.1 (2026-10-16); 3.53.1 fixed a WAL-reset corruption bug | sqlite.org |
 | Supabase | publishable/secret keys; legacy keys deprecated by end of 2026; Data API exposure change enforced 2026-10-30; CLI v3 | supabase.com/changelog |
 | Firebase | JS SDK 13.4.0, Admin Node 14 (Node ≥22), CLI 15.x, SQL Connect (ex-Data Connect), App Check enforced for AI Logic from 2026-11-02 | firebase.google.com release notes |
+| Python | 3.15.0 released 2026-10-09 (3.15.3 on 2026-12-08), 3.14.11 on 2026-12-08; 3.15: PEP 810 lazy imports, frozendict, UTF-8 default | python.org release pages, docs.python.org/3.15/whatsnew |
+| FastAPI | 0.163.x (2026-11), pre-1.0; Python 3.15 support added; 3.10 dropped in the 0.162.x series | fastapi.tiangolo.com release notes |
+| Django | 6.1 (2026-08-05; 6.1.4 security release 2026-12-02); 6.2 LTS due April 2027; 5.2 LTS to April 2028; annual releases from 2028 | djangoproject.com |
+| Go | 1.27 (2026-08-19): generic methods, encoding/json/v2, uuid package; 1.25 unsupported; `go fix` modernizers since 1.26 | go.dev/doc/go1.27 |
+| Rust | 1.100.0 (2026-11-12): never type stable, Cargo dependency cooldowns; edition 2024; 1.101 expected about 2026-12-24 | blog.rust-lang.org, infoq (secondary) |
+| Java | 25 LTS; 27 GA 2026-09-15 (non-LTS); 26 also released | oracle.com announcement, openjdk.org |
+| Spring Boot | 4.2.0 (2026-11-19); 4.1.0 (2026-06-10); 3.5 OSS support ended 2026-06-30; Framework 7, Jakarta EE 11, Jackson 3; no LTS label | spring.io blog |
+| Kotlin | 2.5.0 (2026-12-02); 2.4 (2026-06-03) supported to 2027-12-03; K2 only from 2.4; context parameters stable in 2.4 | kotlinlang.org |
+| .NET / C# | .NET 11 (2026-11-10, STS) with C# 15 union types; .NET 10 LTS; both supported to 2028-11-14; .NET 8 and 9 EOS 2026-11-10 | devblogs.microsoft.com/dotnet, infoq (secondary) |
+| PHP | 8.6.0 (2026-11-19); 8.5 active support to end of 2027 | php.net |
+| Laravel | 13 (2026-03-17): PHP 8.3+, bug fixes to Q3 2027, security fixes to March 2028; Laravel 12 security fixes to 2027-02-24; upper PHP bound differs between sources (8.5 vs 8.6): check `composer.json` | laravel.com/docs/13.x/releases |
 
 ## Tool integration facts (checked this session)
 - Agent Skills open standard: progressive disclosure (name/description → SKILL.md → references).
@@ -32,5 +43,8 @@ Re-verify before relying on any line. Sources are official release pages unless 
 - Windsurf: `AGENTS.md` root = always-on, subdirectory = glob-scoped; rules in `.windsurf/rules` (newer docs also mention `.devin/rules`); skills dir `.windsurf/skills` (from secondary sources).
 - Antigravity and Gemini CLI paths: see their guides.
 
+## Official skills pages checked 2026-12-22/23
+Flutter (docs.flutter.dev/ai/agent-skills, repo flutter/agent-plugins), Expo (docs.expo.dev/skills, expo/skills), Supabase (supabase/agent-skills) and Android (developer.android.com/tools/agents/android-skills) were opened and confirmed. Install commands in the README are as those pages state them.
+
 ## Not verified
-Cursor/Windsurf user-level skill paths; global instruction files for Cursor, Copilot, Gemini CLI, Windsurf; Windows PowerShell wrapper; foldable iPhone hardware; iOS 27 SDK deadline day; React 19.3 stable; RN 0.89 release; npm versions of go_router/dio/drift and similar (use the package manager to resolve).
+Python 3.15 lazy-import syntax and some library minor versions inside skills (check `uv add`/`cargo add`/`composer require` for current versions); Go 1.27 goroutine-leak-profile default; Spring Boot 4 test annotations (`@MockitoBean`) on your exact minor; Laravel 13 upper PHP bound; Cursor/Windsurf user-level skill paths; global instruction files for Cursor, Copilot, Gemini CLI, Windsurf; Windows PowerShell wrapper; foldable iPhone hardware; iOS 27 SDK deadline day; React 19.3 stable; RN 0.89 release; npm versions of go_router/dio/drift and similar (use the package manager to resolve).

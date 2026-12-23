@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Thin wrapper: ./install.sh --packs core,react --tools agents,claude --instructions --target /path/to/app
+# Thin wrapper: ./install.sh --stacks react,nextjs --tools agents,claude --instructions --target /path/to/app
 set -euo pipefail
 DIR="$(cd "$(dirname "$0")" && pwd)"
 PY="$(command -v python3 || command -v python || true)"

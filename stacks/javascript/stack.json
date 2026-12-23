@@ -1,0 +1,23 @@
+{
+  "title": "Modern JavaScript and web testing",
+  "category": "language",
+  "summary": "ES2025+ JavaScript, async patterns, DOM and browser APIs, and Vitest/Playwright testing.",
+  "verified": "2026-12-22",
+  "versions": [
+    "Node 26 LTS, 24 maintenance, 22 until 2027-04-30; Node 20 is EOL",
+    "Vite 8.1 requires Node 20.19+ or 22.12+"
+  ],
+  "sources": [
+    "https://nodejs.org/en/about/previous-releases",
+    "https://vitest.dev",
+    "https://playwright.dev"
+  ],
+  "prompts": [
+    "Refactor this callback code to async/await with proper error handling.",
+    "Write Playwright tests for the checkout flow."
+  ],
+  "pairs_with": [
+    "typescript",
+    "html-css"
+  ]
+}

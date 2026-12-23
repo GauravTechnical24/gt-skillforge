@@ -1,0 +1,22 @@
+{
+  "title": ".NET and C#",
+  "category": "language",
+  "summary": "C# 14/15 on .NET 10 LTS and .NET 11: modern language use, ASP.NET Core, EF Core and xUnit/Testcontainers testing.",
+  "verified": "2026-12-22",
+  "versions": [
+    ".NET 11 released 2026-11-10 (STS, C# 15 union types); .NET 10 is LTS; both supported to 2028-11-14",
+    ".NET 8 and .NET 9 reached end of support on 2026-11-10"
+  ],
+  "sources": [
+    "https://devblogs.microsoft.com/dotnet/?p=61205",
+    "https://infoq.com/news/2026/11/dotnet-11-release",
+    "https://learn.microsoft.com/en-us/dotnet/core/whats-new/dotnet-11/overview"
+  ],
+  "prompts": [
+    "Add a minimal API endpoint with validation, ProblemDetails and an integration test.",
+    "Plan the upgrade of this solution from .NET 8 to .NET 10 LTS."
+  ],
+  "pairs_with": [
+    "postgres"
+  ]
+}

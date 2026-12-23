@@ -1,0 +1,21 @@
+{
+  "title": "TypeScript",
+  "category": "language",
+  "summary": "Strict TypeScript: tsconfig, narrowing, generics, runtime validation at boundaries and migration from JavaScript.",
+  "verified": "2026-12-22",
+  "versions": [
+    "TypeScript 7.0 (2026-07-08, native Go compiler); 6.0 (2026-03-23)"
+  ],
+  "sources": [
+    "https://www.typescriptlang.org/docs/",
+    "https://devblogs.microsoft.com/typescript/"
+  ],
+  "prompts": [
+    "Turn on strict mode in this project and fix the errors in small steps.",
+    "Model this API response with a discriminated union and a runtime validator."
+  ],
+  "pairs_with": [
+    "javascript",
+    "react"
+  ]
+}

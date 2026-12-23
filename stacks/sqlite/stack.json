@@ -1,0 +1,20 @@
+{
+  "title": "SQLite",
+  "category": "database",
+  "summary": "SQLite 3.54: WAL mode, pragmas, schema and migrations, concurrency limits and embedded use.",
+  "verified": "2026-12-22",
+  "versions": [
+    "SQLite 3.54.1 (2026-10-16)"
+  ],
+  "sources": [
+    "https://www.sqlite.org/changes.html",
+    "https://www.sqlite.org/docs.html"
+  ],
+  "prompts": [
+    "Configure SQLite for a multi-reader web app.",
+    "Write a safe table-rebuild migration."
+  ],
+  "pairs_with": [
+    "sql"
+  ]
+}

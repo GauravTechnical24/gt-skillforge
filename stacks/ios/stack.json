@@ -1,0 +1,22 @@
+{
+  "title": "Native iOS (Swift, SwiftUI)",
+  "category": "mobile",
+  "summary": "SwiftUI screens, Swift 6 concurrency, SwiftData and Core Data, privacy manifests and App Store release.",
+  "verified": "2026-12-22",
+  "versions": [
+    "Xcode 27 / Swift 6.4 / iOS 27 (2026-09-14)",
+    "The App Store currently needs the iOS 26 SDK; the iOS 27 SDK requirement is announced for Apr 2027 (exact date not verified)"
+  ],
+  "sources": [
+    "https://developer.apple.com/xcode/",
+    "https://developer.apple.com/news/upcoming-requirements/"
+  ],
+  "prompts": [
+    "Build a settings screen in SwiftUI with @Observable state.",
+    "Fix Swift 6 strict-concurrency warnings in this module."
+  ],
+  "pairs_with": [
+    "firebase",
+    "supabase"
+  ]
+}

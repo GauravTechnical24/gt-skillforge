@@ -1,0 +1,22 @@
+{
+  "title": "SQL design",
+  "category": "database",
+  "summary": "Engine-neutral relational design: schema, keys, indexes, migrations, query review and transactions.",
+  "verified": "2026-12-22",
+  "versions": [
+    "Applies to PostgreSQL 19, MySQL 9.7 LTS and SQLite 3.54; engine specifics are in their own stacks"
+  ],
+  "sources": [
+    "https://www.postgresql.org/docs/current/",
+    "https://dev.mysql.com/doc/"
+  ],
+  "prompts": [
+    "Review this schema for missing indexes and constraints.",
+    "Write a safe migration to split this column."
+  ],
+  "pairs_with": [
+    "postgres",
+    "mysql",
+    "sqlite"
+  ]
+}

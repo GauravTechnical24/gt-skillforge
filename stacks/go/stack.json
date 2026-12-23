@@ -1,0 +1,22 @@
+{
+  "title": "Go",
+  "category": "language",
+  "summary": "Go 1.26/1.27: idiomatic code, concurrency, net/http services, table-driven tests and tooling.",
+  "verified": "2026-12-22",
+  "versions": [
+    "Go 1.27 released 2026-08-19: generic methods, encoding/json/v2, uuid package, goroutine leak profiles",
+    "Go 1.25 is no longer supported; go fix is the home of modernizers since 1.26"
+  ],
+  "sources": [
+    "https://go.dev/doc/go1.27",
+    "https://go.dev/blog/go1.27",
+    "https://go.dev/doc/go1.26"
+  ],
+  "prompts": [
+    "Add an HTTP endpoint with validation, slog logging and tests.",
+    "Review this package for goroutine leaks and race conditions."
+  ],
+  "pairs_with": [
+    "postgres"
+  ]
+}

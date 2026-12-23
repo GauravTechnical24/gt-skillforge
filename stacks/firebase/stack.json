@@ -1,0 +1,24 @@
+{
+  "title": "Firebase",
+  "category": "database",
+  "summary": "Firebase: Auth, Firestore, Security Rules, Cloud Functions, App Check, Data Connect (SQL Connect) and hosting.",
+  "verified": "2026-12-22",
+  "versions": [
+    "Firebase JS SDK 13.4.0, Admin Node 14 (Node 22+), CLI 15.x",
+    "Data Connect is now called SQL Connect",
+    "App Check enforced for AI Logic from 2026-11-02"
+  ],
+  "sources": [
+    "https://firebase.google.com/support/releases",
+    "https://firebase.google.com/docs"
+  ],
+  "prompts": [
+    "Write Firestore rules for this data model and a test for them.",
+    "Add App Check to this web and Android app."
+  ],
+  "pairs_with": [
+    "react-native",
+    "flutter",
+    "nextjs"
+  ]
+}

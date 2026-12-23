@@ -1,0 +1,21 @@
+{
+  "title": "Vite",
+  "category": "frontend",
+  "summary": "Vite 8 build tooling: config, environment variables, plugins, library mode, SSR basics and performance.",
+  "verified": "2026-12-22",
+  "versions": [
+    "Vite 8.1 (Rolldown-based; Node 20.19+ or 22.12+)"
+  ],
+  "sources": [
+    "https://vite.dev/blog",
+    "https://vite.dev/guide/"
+  ],
+  "prompts": [
+    "Set up path aliases, env typing and a proxy for this Vite app.",
+    "Why is my production bundle large? Analyse and split it."
+  ],
+  "pairs_with": [
+    "react",
+    "typescript"
+  ]
+}

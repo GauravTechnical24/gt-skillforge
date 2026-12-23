@@ -1,122 +1,146 @@
 # dev-skills-kit
 
-Token-lean **Agent Skills** and an `AGENTS.md` core for AI coding agents, covering mobile (Flutter, Android, iOS, React Native), web (HTML, CSS, JavaScript, TypeScript, React, Vite, Next.js, TanStack, React Router), backend (Node.js, Express) and databases (PostgreSQL, MySQL, SQLite, Firebase, Supabase).
+Ready-made instructions and skills that teach AI coding agents (Claude Code, Codex, Cursor, VS Code with Copilot, Antigravity, Gemini CLI, Windsurf and others) how to build with **your** language and framework, without wasting tokens.
 
-It works with any agent that reads `AGENTS.md` and the open Agent Skills format (`SKILL.md`): **Claude Code, Codex, Cursor, GitHub Copilot / VS Code, Antigravity, Gemini CLI, Windsurf**.
+- **One folder per stack.** Each language or framework lives in `stacks/<name>/` with its own README, starter `AGENTS.md` and skills. Stacks do not depend on each other: install only what you use.
+- **Only the shared part is common.** `common/` holds the workflow skills (discover, feature, debug, review, test gate, security, ADR) and a short core `AGENTS.md`.
+- **Cheap by design.** The agent sees only each skill's name and description until a task matches. Typical setups idle at about 500 to 900 tokens of skills plus about 900 to 1,050 tokens of instructions.
+- **29 stacks, 99 skills,** checked against official release pages on 2026-12-22. Dated facts and sources are in every stack README and in [docs/VERSIONS.md](docs/VERSIONS.md).
 
-Versions and platform rules were checked against official sources on **2026-12-21/22** (see [docs/VERSIONS.md](docs/VERSIONS.md)). Anything unverified is marked "verify".
-
-## Why it is cheap
-
-| Layer | Loaded | Cost |
-|---|---|---|
-| `AGENTS.md` core rules | every session | ~650 tokens |
-| Skill name + one-line description | every session, per installed skill | ~40 tokens each |
-| `SKILL.md` body | only when the task matches | ~300-750 tokens |
-| `references/*.md` | only when a skill says so | 0 until needed |
-
-Install only the packs for your stack: `core + react + database` idles at about 1,300 tokens in total; all 52 skills about 2,600. Run `python3 scripts/validate.py .` for exact numbers (estimate = characters / 4).
-
-## Quick start (any OS, Python 3 required)
+## Quick start (3 steps)
 
 ```bash
-git clone https://github.com/<you>/dev-skills-kit.git
-cd dev-skills-kit
+git clone https://github.com/<you>/dev-skills-kit.git && cd dev-skills-kit
 
-# see everything
-python3 scripts/install.py --list
+# 1. Let the installer look at your project and suggest stacks
+python3 scripts/install.py --detect --target /path/to/your/project
 
-# install into your project (example: Next.js + Postgres, for Claude Code and everything that reads .agents)
-python3 scripts/install.py --packs core,web,react,database --tools agents,claude \
-  --instructions --templates --target /path/to/your-project
+# 2. Install what it suggested (edit the list as you like)
+python3 scripts/install.py --stacks python,fastapi,postgres --tools agents,claude --instructions --target /path/to/your/project
+
+# 3. Open the project in your AI tool and try: "Use dev-discover to map this project"
 ```
 
-Then open the project in your tool, start a **new chat**, and type your task (or `/dev-discover` first in an existing repo). Restart the agent if skills are not listed.
+Requires Python 3 only (standard library). Works on macOS, Linux and Windows (`py -3 scripts/install.py ...`). Add `--dry-run` to see what would change; nothing existing is overwritten (`AGENTS.md` is only created if absent).
 
-`install.sh` and `install.ps1` are thin wrappers around the same script (the PowerShell one is untested).
+## Pick your stacks
 
-## Packs
+Browse the full list with details in [stacks/README.md](stacks/README.md). Common combinations:
 
-| Pack | Skills | Use for |
-|---|---|---|
-| `core` | dev-discover, dev-feature, dev-debug, dev-review, dev-test-gate, dev-security, dev-adr | any stack: the workflow skills |
-| `mobile` | 16: mobile-discover/setup/architecture/feature/ui/data/security/test/debug/perf/review/release/native, flutter-dart, android-native, ios-native | Flutter and cross-platform mobile engineering |
-| `android` | android-compose, android-architecture, android-gradle | native Kotlin / Compose |
-| `ios` | swiftui, swift-concurrency, ios-data-release | native Swift / SwiftUI |
-| `react-native` | react-native-core, expo, rn-performance, rn-native-modules | React Native + Expo |
-| `web` | html-a11y, css-modern, javascript-modern, typescript, web-testing | any web project |
-| `react` | react-core, react-data, vite, nextjs, react-frameworks | React, Vite, Next.js, TanStack Start, React Router |
-| `node` | nodejs, express, api-design | Node.js / Express 5 APIs |
-| `database` | sql-design, postgres, mysql, sqlite, firebase, supabase | schemas, queries, BaaS |
-
-Install by pack (`--packs`) or by individual skill (`--skills nextjs,postgres`).
-
-## Stack recipes
-
-| Your project | Command (`--tools agents,claude` shown; swap for your tools) |
+| I am building... | `--stacks` |
 |---|---|
-| Flutter app | `--packs core,mobile,database` |
-| Native Android | `--packs core,android,database` (add `mobile` for shared mobile skills) |
-| Native iOS | `--packs core,ios` |
-| Expo / React Native | `--packs core,react-native,web,database` |
-| Next.js + Supabase/Postgres | `--packs core,web,react,database` |
-| Vite React SPA | `--packs core,web,react` |
-| Express API + SQL | `--packs core,web,node,database` |
-| Firebase backend | `--packs core,node,database` |
+| Flutter app | `flutter` + `firebase` or `supabase` |
+| Native Android | `android,kotlin` |
+| Native iOS | `ios` |
+| React Native / Expo | `react-native,typescript` |
+| Next.js site or app | `nextjs,react,typescript` + `supabase` or `postgres` |
+| React SPA with Vite | `vite,react,typescript` |
+| Static site | `html-css,javascript` |
+| Node API with Express | `express,node,typescript,postgres` |
+| Python API | `python,fastapi,postgres` |
+| Django site | `python,django,postgres` |
+| Go service | `go,postgres` |
+| Rust service | `rust,postgres` |
+| Java Spring Boot service | `java,spring-boot,postgres` |
+| Kotlin server (Ktor) | `kotlin` |
+| .NET web API | `dotnet,postgres` |
+| PHP / Laravel | `php,laravel,mysql` |
 
-Starter project `AGENTS.md` per stack: [templates/agents/](templates/agents/) (copy one over the generated `AGENTS.md` and fill in the blanks).
+| Category | Stacks |
+|---|---|
+| Mobile | `flutter` `android` `ios` `react-native` |
+| Web front end | `html-css` `react` `nextjs` `vite` |
+| Languages and runtimes | `javascript` `typescript` `node` `python` `go` `rust` `java` `kotlin` `dotnet` `php` |
+| Backend frameworks | `express` `fastapi` `django` `spring-boot` `laravel` |
+| Databases and BaaS | `sql` `postgres` `mysql` `sqlite` `firebase` `supabase` |
+
+Need a different mix? Install single skills with `--skills nextjs,postgres-ops` (add `--no-common` to skip the workflow skills).
 
 ## Set up your AI tool
 
-Detailed guides: [docs/tools/](docs/tools/) · overview [docs/SETUP.md](docs/SETUP.md)
+Pick the tool, run the command, then open a **new** chat. Each guide has the exact paths, how to verify and tool-specific tips.
 
-| Tool | Always-on file | Skills folder (project) | Skills folder (user) | Guide |
+| Tool | Skills folder (project) | Instructions file | Install `--tools` | Guide |
 |---|---|---|---|---|
-| Claude Code | `CLAUDE.md` (contains `@AGENTS.md`) | `.claude/skills/` | `~/.claude/skills/` | [claude-code](docs/tools/claude-code.md) |
-| Codex | `AGENTS.md`, `~/.codex/AGENTS.md` | `.agents/skills/` | `~/.agents/skills/` | [codex](docs/tools/codex.md) |
-| Cursor | `AGENTS.md` / `.cursor/rules/*.mdc` | `.agents/skills/`, `.cursor/skills/` | not verified | [cursor](docs/tools/cursor.md) |
-| VS Code + Copilot | `AGENTS.md` / `.github/copilot-instructions.md` | `.github/skills/`, `.claude/skills/`, `.agents/skills/` | `~/.copilot/skills/`, `~/.agents/skills/` | [vscode-copilot](docs/tools/vscode-copilot.md) |
-| Antigravity | `AGENTS.md` / `GEMINI.md`, `~/.gemini/AGENTS.md` | `.agents/skills/` | `~/.gemini/config/skills/` | [antigravity](docs/tools/antigravity.md) |
-| Gemini CLI | `GEMINI.md` / `AGENTS.md` | `.gemini/skills/`, `.agents/skills/` | `~/.gemini/skills/`, `~/.agents/skills/` | [gemini-cli](docs/tools/gemini-cli.md) |
-| Windsurf | `AGENTS.md`, `.windsurf/rules/` | `.windsurf/skills/` | not verified | [windsurf](docs/tools/windsurf.md) |
+| Claude Code | `.claude/skills` | `CLAUDE.md` (imports `@AGENTS.md`) | `claude` | [guide](docs/tools/claude-code.md) |
+| OpenAI Codex | `.agents/skills` | `AGENTS.md`, `~/.codex/AGENTS.md` | `codex` or `agents` | [guide](docs/tools/codex.md) |
+| Cursor | `.agents/skills`, `.cursor/skills` | `AGENTS.md` | `agents` (+`cursor`) | [guide](docs/tools/cursor.md) |
+| VS Code + Copilot | `.github/skills`, `.agents/skills` | `AGENTS.md`, `.github/copilot-instructions.md` | `agents,copilot` | [guide](docs/tools/vscode-copilot.md) |
+| Google Antigravity | `.agents/skills` | `AGENTS.md` / `GEMINI.md` | `antigravity` | [guide](docs/tools/antigravity.md) |
+| Gemini CLI | `.gemini/skills`, `.agents/skills` | `GEMINI.md` | `agents` or `gemini` | [guide](docs/tools/gemini-cli.md) |
+| Windsurf | `.windsurf/skills` | `AGENTS.md` | `windsurf` | [guide](docs/tools/windsurf.md) |
+| Anything else | see your tool's docs | `AGENTS.md` | `agents` | [guide](docs/tools/other-tools.md) |
 
-## Daily use (3 steps)
+Use several tools on one repo by listing them: `--tools agents,claude,copilot`. Duplicate folders are installed once. User-wide install (all projects on your machine): add `--scope global` (Cursor and Windsurf have no verified user-level path, so install those per project).
 
-1. **New chat per task.** Existing repo? Start with `/dev-discover`.
-2. **Paste a structured request**: [templates/feature-prompt.md](templates/feature-prompt.md). The agent loads the matching skill from its description; name a skill in your prompt ("use nextjs and postgres skills") to force it. Slash invocation (`/skill-name`) works in tools that support it (Claude Code, Antigravity; others differ).
-3. **Review the plan, then the diff.** Ask for `/dev-review` before committing and `/dev-security` before release. Record decisions with `/dev-adr`.
+Full walkthrough: [docs/SETUP.md](docs/SETUP.md).
 
-More token tips: [docs/TOKEN-OPTIMIZATION.md](docs/TOKEN-OPTIMIZATION.md).
+## How to use it day to day
 
-## Layout
+1. **Once per project:** run the installer, then fill the "Project specifics" block of `AGENTS.md` with your real commands (build, test, lint).
+2. **Each feature:** describe the task, or name a skill: `Use dev-feature to add password reset`. Start with `dev-discover` in an unfamiliar repo.
+3. **Before merging:** `dev-review`, `dev-test-gate`, `dev-security`.
+4. **Keep chats short:** one task per conversation; record lasting decisions with `dev-adr`.
+5. Reusable prompt and spec templates: `common/templates/` (copied to `.ai/templates/` with `--templates`).
+
+## What is inside
 
 ```
-AGENTS.md                 core rules (always on, ~650 tokens)
-packs/<pack>/skills/<skill>/SKILL.md [+ references/*.md]
-templates/                feature prompt, spec, plan, bug report, validation report, ADR, lints, tests
-templates/agents/         starter AGENTS.md per stack
-scripts/install.py        installer (+ install.sh / install.ps1 wrappers)
-scripts/validate.py       frontmatter, size, link checks + token report (CI runs it)
-docs/                     setup, per-tool guides, versions, token guide
+AGENTS.md rules ........ common/AGENTS.md          always on, about 650 tokens
+workflow skills ........ common/skills/<skill>/SKILL.md
+templates .............. common/templates/         prompt, spec, plan, bug report, ADR
+one stack per folder ... stacks/<name>/
+    README.md           generated: skills table, versions checked, prompts, sources
+    AGENTS.md           small stack-specific rules (under 300 tokens)
+    stack.json          title, category, versions, sources, prompts (source of the README)
+    skills/<skill>/SKILL.md [+ references/*.md]
+docs/                   SETUP, TOKEN-OPTIMIZATION, VERSIONS, tools/<tool>.md
+scripts/                install.py, validate.py, gen_docs.py, new_stack.py
 ```
 
-## Keep it current
+A skill is a folder with a `SKILL.md`: short frontmatter (`name`, `description`) and under 150 lines of rules. Long detail sits in `references/` and is read only when the skill says so.
 
-Versions move fast. Each versioned skill has a dated `references/versions.md`; run a refresh pass every release cycle, update the files, run the validator, bump `CHANGELOG.md`. Open an issue (template provided) when you spot stale content. See [CONTRIBUTING.md](CONTRIBUTING.md).
+## Token cost (estimates, characters / 4)
 
-## Publish this repo (maintainers)
+| Setup | Skills idle | Always-on instructions |
+|---|---:|---:|
+| Go service + Postgres | ~505 | ~850 |
+| Laravel + MySQL | ~555 | ~950 |
+| FastAPI + Postgres | ~590 | ~980 |
+| Next.js + React + TypeScript + Supabase | ~635 | ~1,050 |
+| Spring Boot + Java + Postgres | ~660 | ~970 |
+| Flutter + Firebase (16 Flutter skills) | ~895 | ~890 |
+| All 99 skills | ~4,150 | n/a |
 
-```bash
-git remote add origin https://github.com/<you>/dev-skills-kit.git
-git push -u origin main
-git tag v1.0.0 && git push --tags
-```
-Suggested GitHub topics: `agent-skills`, `agents-md`, `claude-code`, `codex`, `cursor`, `github-copilot`, `antigravity`, `flutter`, `react`, `nextjs`, `supabase`. Replace `<you>` above and the copyright line in `LICENSE` with your own details.
+A matched skill body adds roughly 300 to 900 tokens once, when needed. Run `python3 scripts/validate.py .` for the live numbers and [docs/TOKEN-OPTIMIZATION.md](docs/TOKEN-OPTIMIZATION.md) for habits that save more.
 
-## What is not verified
+## Official skills from framework teams
 
-Global (user-level) instruction-file locations for Cursor, Copilot, Gemini CLI and Windsurf; user-level skills paths for Cursor and Windsurf; `install.ps1` on Windows; foldable iPhone hardware; exact iOS 27 SDK deadline; React 19.3 stable status; React Native 0.89 release status. Details in [docs/VERSIONS.md](docs/VERSIONS.md).
+Several teams publish their own skills. They are good companions: install theirs for version-specific API detail, and use this kit for the workflow, review and token budget.
+
+| Stack | Official source |
+|---|---|
+| Flutter / Dart | [docs.flutter.dev/ai/agent-skills](https://docs.flutter.dev/ai/agent-skills) (`npx skills add flutter/agent-plugins --skill '*' --agent universal --yes`) |
+| Expo / React Native | [docs.expo.dev/skills](https://docs.expo.dev/skills/) (`npx skills add expo/skills`) |
+| Supabase | [supabase.com/docs/guides/getting-started/ai-skills](https://supabase.com/docs/guides/getting-started/ai-skills) (`npx skills add supabase/agent-skills`) |
+| Android | [developer.android.com/tools/agents/android-skills](https://developer.android.com/tools/agents/android-skills) (`android skills add <name>`) |
+
+Check each project's license before copying anything from it; this repo does not copy their content.
+
+## Keep it current and contribute
+
+- Every stack README shows when it was last checked and links its sources.
+- Update a stack: edit `stacks/<name>/skills/*/SKILL.md` and `stack.json`, then `python3 scripts/gen_docs.py && python3 scripts/validate.py .`.
+- Add a language or framework: `python3 scripts/new_stack.py <name> --category language --title "Title"`, fill in the TODOs, validate. Guide: [CONTRIBUTING.md](CONTRIBUTING.md).
+- CI runs the validator and an installer smoke test on every push (`.github/workflows/validate.yml`).
+
+## Limits, stated plainly
+
+- Instructions and skills are **guidance, not enforcement**. Enforce must-never rules with hooks, permissions, linters, tests and CI.
+- Versions change weekly. The kit records dates and sources; re-check anything marked "verify" (see [docs/VERSIONS.md](docs/VERSIONS.md)).
+- Tested installer behavior: Linux. The Windows wrapper (`install.ps1`) and some user-level tool paths are not tested or not verified: see the guides.
+- Skills are written to be correct and compact, but a human who knows the stack should review them before a team relies on them.
 
 ## License
 
-MIT, see [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE).

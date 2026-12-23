@@ -1,0 +1,24 @@
+{
+  "title": "Spring Boot",
+  "category": "backend",
+  "summary": "Spring Boot 4.x: configuration, REST, JPA and Flyway, Spring Security 7, slice and Testcontainers tests.",
+  "verified": "2026-12-22",
+  "versions": [
+    "Spring Boot 4.2.0 released 2026-11-19; 4.1.0 on 2026-06-10; 3.5 OSS support ended 2026-06-30",
+    "Boot 4: Spring Framework 7, Jakarta EE 11, Jackson 3, JSpecify null-safety, built-in API versioning; no LTS designation"
+  ],
+  "sources": [
+    "https://spring.io/blog/2026/11/19/spring-boot-4-2-0-available-now/",
+    "https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.0-Release-Notes",
+    "https://docs.spring.io/spring-boot/"
+  ],
+  "prompts": [
+    "Add an orders REST endpoint with validation, JPA and Flyway migration.",
+    "Migrate this app from Spring Boot 3.5 to 4.2."
+  ],
+  "pairs_with": [
+    "java",
+    "kotlin",
+    "postgres"
+  ]
+}

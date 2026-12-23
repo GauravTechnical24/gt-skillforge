@@ -1,0 +1,23 @@
+{
+  "title": "Laravel",
+  "category": "backend",
+  "summary": "Laravel 13: Form Requests, Eloquent, queues, Sanctum APIs, policies and Pest/PHPUnit testing.",
+  "verified": "2026-12-22",
+  "versions": [
+    "Laravel 13 released 2026-03-17: PHP 8.3+, bug fixes to Q3 2027, security fixes to March 2028, first-party AI SDK",
+    "Laravel 12 security fixes to 2027-02-24"
+  ],
+  "sources": [
+    "https://laravel.com/docs/13.x/releases",
+    "https://laravel.com/docs/13.x/upgrade"
+  ],
+  "prompts": [
+    "Build a versioned orders API with Sanctum, a policy and feature tests.",
+    "Find and fix N+1 queries on this index page."
+  ],
+  "pairs_with": [
+    "php",
+    "mysql",
+    "postgres"
+  ]
+}

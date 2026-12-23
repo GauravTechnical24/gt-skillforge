@@ -1,0 +1,25 @@
+{
+  "title": "Supabase",
+  "category": "database",
+  "summary": "Supabase: Postgres with RLS, Auth, Storage, Edge Functions, local development with the CLI and the new API keys.",
+  "verified": "2026-12-22",
+  "versions": [
+    "Publishable and secret API keys replace the legacy anon and service_role keys (legacy deprecated by end of 2026)",
+    "New tables are not exposed through the Data API by default (enforced 2026-10-30)",
+    "CLI v3 (`config.jsonc` since 3.4.0)"
+  ],
+  "sources": [
+    "https://supabase.com/docs/guides/getting-started/ai-skills (official Supabase skills: github.com/supabase/agent-skills)",
+    "https://supabase.com/changelog"
+  ],
+  "prompts": [
+    "Add a multi-tenant table with RLS and tests.",
+    "Migrate this project to the new publishable and secret keys."
+  ],
+  "pairs_with": [
+    "postgres",
+    "nextjs",
+    "react-native",
+    "flutter"
+  ]
+}

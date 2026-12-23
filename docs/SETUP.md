@@ -1,42 +1,56 @@
 # Setup guide
 
 ## 1. Prerequisites
-Python 3 (for the installer), Git, and one of the supported AI tools. Node/Flutter/etc. only for your own project.
+Python 3 (for the installer), Git, and one or more supported AI tools. Your own language toolchains (Node, Flutter, Go, ...) are only needed for your project.
 
-## 2. Pick a scope
+## 2. Get the kit
+```bash
+git clone https://github.com/<you>/dev-skills-kit.git
+cd dev-skills-kit
+python3 scripts/install.py --list          # all stacks and skills with token estimates
+```
+
+## 3. Choose a scope
 
 | Scope | Flag | Use when | Result |
 |---|---|---|---|
 | Project | `--scope project --target <dir>` (default) | the team shares one setup; commit the folders | skills live in the repo |
-| User/global | `--scope global` | you want the skills in every repo on your machine | skills live in your home folder |
+| User/global | `--scope global` | you want a few skills in every repo on your machine | skills live in your home folder |
 
-Start with **project scope** (shareable, reproducible). Use global only for a few skills you always want.
+Start with **project scope** (shareable and reproducible). Use global only for the common workflow skills.
 
-## 3. Install
-
+## 4. Pick stacks
+Let the installer suggest them:
 ```bash
-python3 scripts/install.py --packs core,<stack packs> --tools <tools> --instructions --templates --target <project>
+python3 scripts/install.py --detect --target /path/to/project
+```
+or choose from [stacks/README.md](../stacks/README.md). Each stack is independent. Common workflow skills are added automatically (`--no-common` to skip).
+
+## 5. Install
+```bash
+python3 scripts/install.py --stacks <a,b,c> --tools <tools> --instructions --templates --target <project>
 ```
 
-`--tools` values: `agents` (Codex, Gemini CLI, Copilot, Cursor, Antigravity read `.agents/skills`), `claude`, `antigravity`, `gemini`, `copilot`, `cursor`, `windsurf`, `codex`. Several can be combined; duplicate destinations are installed once.
+`--tools` values: `agents` (Codex, Gemini CLI, Copilot, Cursor and Antigravity read `.agents/skills`), `claude`, `antigravity`, `gemini`, `copilot`, `cursor`, `windsurf`, `codex`. Combine as needed.
 
-- `--instructions` adds `AGENTS.md` (never overwrites), and for `claude` a `CLAUDE.md` containing `@AGENTS.md`.
-- `--templates` copies prompt/ADR/test templates to `.ai/templates/`.
-- `--dry-run` shows what would happen. `--uninstall` removes the same selection.
-- Global scope with `--instructions` writes a global instruction file only for Codex (`~/.codex/AGENTS.md`), Claude Code (`~/.claude/CLAUDE.md`) and Antigravity (`~/.gemini/AGENTS.md`), and only if absent.
+- `--instructions` creates `AGENTS.md` (core rules plus a short section per chosen stack; never overwrites) and, with `claude`, a `CLAUDE.md` containing `@AGENTS.md`.
+- `--templates` copies prompt, spec, ADR and test templates to `.ai/templates/` (and a stack's own templates, e.g. Flutter, to `.ai/templates/<stack>/`).
+- `--dry-run` previews everything. `--uninstall` removes the same selection.
+- `--detect --auto` detects stacks and installs them in one go.
+- Global scope with `--instructions` writes a user-wide file only for Codex (`~/.codex/AGENTS.md`), Claude Code (`~/.claude/CLAUDE.md`) and Antigravity (`~/.gemini/AGENTS.md`), and only if absent.
 
-## 4. Customize `AGENTS.md`
-Copy the matching file from `templates/agents/` over the generated `AGENTS.md`, or fill in the "Project specifics" block. Put real commands in it: agents follow commands they can run.
+## 6. Fill in project specifics
+Open `AGENTS.md` and complete the "Project specifics" block: package manager, run/test/build commands, architecture notes and no-go areas. Agents follow commands they can run.
 
-## 5. Verify
-- Open a **new** chat. Ask: "which skills do you have available for this project?" or use the tool's skills UI (Claude Code: type `/` to list skills; VS Code: "Chat: Open Customizations").
-- Ask for a small task and confirm the agent loads a skill (most tools show it in the transcript).
+## 7. Verify
+Open a **new** chat. Ask "which skills are available for this project?" (Claude Code: type `/`; VS Code: **Chat: Open Customizations**). Then give a small task and check that a skill loads.
 
-## 6. Update
-Pull the repo, re-run the same install command (it replaces the kit's skill folders; your `AGENTS.md` is untouched). Your own skills with different names are never touched.
+## 8. Update
+Pull the repo and re-run the same install command: it replaces the kit's skill folders; your `AGENTS.md` and your own skills (other names) are untouched.
 
-## 7. Troubleshooting
-- Skill missing: restart the tool; check the folder in your tool's guide; frontmatter must start on line 1.
-- Skill never triggers: mention it by name; make its description match your wording (edit the local copy).
-- Too many tokens: install fewer packs; see TOKEN-OPTIMIZATION.md.
-- Rules ignored: instructions are guidance, not enforcement. Enforce with hooks, permissions, linters and CI.
+## 9. Troubleshooting
+- **Skill missing:** restart the tool; check the folder against your tool's guide; frontmatter must start on line 1; `.agents/` is a hidden folder.
+- **Skill never triggers:** mention it by name; adjust its description in your local copy to match your wording.
+- **Too many tokens:** install fewer stacks or single skills; see [TOKEN-OPTIMIZATION.md](TOKEN-OPTIMIZATION.md).
+- **Rules ignored:** instructions are guidance. Enforce with hooks, permissions, linters and CI.
+- **Windows:** use `py -3 scripts/install.py ...`. The PowerShell wrapper is untested.

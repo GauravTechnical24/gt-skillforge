@@ -1,0 +1,24 @@
+{
+  "title": "Django",
+  "category": "backend",
+  "summary": "Django 6.x: apps, ORM performance, DRF or Ninja APIs, security settings, deployment and upgrades.",
+  "verified": "2026-12-22",
+  "versions": [
+    "Django 6.1 current (2026-08-05; 6.1.4 security release 2026-12-02)",
+    "Django 6.2 LTS due April 2027; 5.2 LTS supported to April 2028",
+    "From January 2028 Django ships one release a year (Django 2028, 2029...); 6.x supports Python 3.12-3.14"
+  ],
+  "sources": [
+    "https://www.djangoproject.com/download/",
+    "https://www.djangoproject.com/weblog/2026/aug/10/annual-release-cycle/",
+    "https://docs.djangoproject.com/en/dev/releases/6.1/"
+  ],
+  "prompts": [
+    "Find and fix the N+1 queries on the orders list page.",
+    "Run check --deploy and harden these settings for production."
+  ],
+  "pairs_with": [
+    "python",
+    "postgres"
+  ]
+}

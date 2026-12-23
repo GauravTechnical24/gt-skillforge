@@ -1,0 +1,22 @@
+{
+  "title": "HTML and modern CSS",
+  "category": "frontend",
+  "summary": "Semantic, accessible HTML and modern CSS: layout, container queries, cascade layers, Tailwind 4, responsive design.",
+  "verified": "2026-12-22",
+  "versions": [
+    "Tailwind 4.3.x (CSS-first config)",
+    "Baseline features: container queries, :has(), cascade layers, nesting, view transitions"
+  ],
+  "sources": [
+    "https://web.dev/baseline",
+    "https://tailwindcss.com/docs"
+  ],
+  "prompts": [
+    "Rebuild this page with semantic HTML and fix the accessibility issues.",
+    "Convert this layout to container queries."
+  ],
+  "pairs_with": [
+    "javascript",
+    "vite"
+  ]
+}

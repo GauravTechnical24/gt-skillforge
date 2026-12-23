@@ -1,0 +1,22 @@
+{
+  "title": "Native Android (Kotlin, Compose)",
+  "category": "mobile",
+  "summary": "Jetpack Compose UI, ViewModel and Hilt architecture, Room, Gradle with version catalogs, R8 and Play release.",
+  "verified": "2026-12-22",
+  "versions": [
+    "Android 17 = API 37; targetSdk 36 required on Play since 2026-08-31, API 37 by Aug 2027",
+    "AGP 9 migration notes live in the compose and gradle skills"
+  ],
+  "sources": [
+    "https://developer.android.com/tools/agents/android-skills (official Android skills, installed with the Android CLI)",
+    "https://developer.android.com/about/versions"
+  ],
+  "prompts": [
+    "Add an adaptive list-detail screen with Compose and a ViewModel.",
+    "Upgrade this project to AGP 9 and a version catalog."
+  ],
+  "pairs_with": [
+    "kotlin",
+    "firebase"
+  ]
+}

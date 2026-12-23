@@ -1,0 +1,21 @@
+{
+  "title": "Rust",
+  "category": "language",
+  "summary": "Rust 1.100 (edition 2024): ownership, error handling, tokio/axum services, Cargo workspaces, testing and supply-chain checks.",
+  "verified": "2026-12-22",
+  "versions": [
+    "Rust 1.100.0 released 2026-11-12: never type stable, allocator API core, Cargo dependency cooldowns",
+    "Six-week cadence; 1.101 expected around 2026-12-24; only the latest stable gets security fixes"
+  ],
+  "sources": [
+    "https://blog.rust-lang.org/releases/",
+    "https://infoq.com/news/2026/11/rust-1-100-never-types"
+  ],
+  "prompts": [
+    "Add an axum endpoint with sqlx and an error type that maps to HTTP.",
+    "Fix these borrow-checker errors without cloning everything."
+  ],
+  "pairs_with": [
+    "postgres"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "title": "Next.js",
+  "category": "frontend",
+  "summary": "Next.js 16 App Router: Server Components, Cache Components, Server Actions, route handlers, proxy and deployment.",
+  "verified": "2026-12-22",
+  "versions": [
+    "Next.js 16.5 (2026-12-02): Cache Components, Turbopack default, `middleware.ts` deprecated in favour of `proxy.ts`"
+  ],
+  "sources": [
+    "https://nextjs.org/blog",
+    "https://nextjs.org/docs"
+  ],
+  "prompts": [
+    "Add a protected dashboard route with a Server Action and revalidation.",
+    "Migrate middleware.ts to proxy.ts."
+  ],
+  "pairs_with": [
+    "react",
+    "typescript",
+    "postgres"
+  ]
+}

@@ -1,13 +1,27 @@
-# Claude Code
+# Claude Code (terminal, VS Code and JetBrains extensions, desktop, web)
 
-**Instructions:** Claude Code reads `CLAUDE.md`, not `AGENTS.md`. Create `CLAUDE.md` containing one line: `@AGENTS.md` (the installer does this with `--tools claude --instructions`). Add Claude-only notes below it. On Windows use the import, not a symlink (symlinks need admin or Developer Mode). User-wide instructions: `~/.claude/CLAUDE.md`.
+**Reads:** `CLAUDE.md` (not `AGENTS.md`). The installer writes `CLAUDE.md` containing `@AGENTS.md`, which imports the shared file. On Windows use the import, not a symlink (symlinks need admin or Developer Mode). User-wide instructions: `~/.claude/CLAUDE.md`.
+**Skills:** project `.claude/skills/<name>/SKILL.md`; user `~/.claude/skills/`.
 
-**Skills:** `.claude/skills/<name>/SKILL.md` (project) or `~/.claude/skills/` (all projects).
+## Install
 
 ```bash
-python3 scripts/install.py --packs core,react,database --tools claude --instructions --target .
+python3 scripts/install.py --stacks react,nextjs,typescript --tools claude --instructions --target .
+python3 scripts/install.py --scope global --tools claude --instructions      # common workflow skills for every project
 ```
 
-**Use:** start `claude` in the project; type `/` to see skills, e.g. `/dev-discover`; or just describe the task. Check what loaded with `/context`; edit memory with `/memory`.
+Choose stacks from [`stacks/README.md`](../../stacks/README.md). The common workflow skills are added automatically.
 
-**Tips:** keep CLAUDE.md short (it loads every session); descriptions over ~1,500 chars are truncated in the skill listing (ours are ≤220); use hooks/permissions, not prose, for must-never rules.
+## Verify
+
+Open a **new** chat and ask: "Which skills are available in this project?" Then give a small task and check that a skill is loaded (most tools show it in the transcript).
+
+## Use
+
+Start `claude` in the project. Type `/` to list skills (e.g. `/dev-discover`) or just describe the task. `/context` shows what is loaded, `/memory` edits memory files.
+
+## Notes
+
+- Keep `CLAUDE.md` short: it loads every session. Put procedures in skills.
+- Descriptions over about 1,500 characters are truncated in the skill listing; ours are 220 or less.
+- Use hooks and permissions for must-never rules: prose instructions are guidance, not enforcement.

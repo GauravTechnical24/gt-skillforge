@@ -1,0 +1,23 @@
+{
+  "title": "PHP",
+  "category": "language",
+  "summary": "PHP 8.4-8.6: strict types, enums, readonly, PDO security, Composer, PHPStan and PHPUnit/Pest.",
+  "verified": "2026-12-22",
+  "versions": [
+    "PHP 8.6.0 released 2026-11-19 (partial function application, Duration class, polling API, clamp())",
+    "PHP 8.5 active support to end of 2027; 8.6 to end of 2028"
+  ],
+  "sources": [
+    "https://www.php.net/releases/8.6/",
+    "https://www.php.net/supported-versions.php"
+  ],
+  "prompts": [
+    "Add strict types and PHPStan to this legacy codebase step by step.",
+    "Replace this raw query code with PDO prepared statements."
+  ],
+  "pairs_with": [
+    "laravel",
+    "mysql",
+    "postgres"
+  ]
+}

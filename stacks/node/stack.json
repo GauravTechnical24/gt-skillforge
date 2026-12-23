@@ -1,0 +1,22 @@
+{
+  "title": "Node.js and API design",
+  "category": "language",
+  "summary": "Node.js 26 LTS runtime practice, project layout, errors, config, observability and REST API design.",
+  "verified": "2026-12-22",
+  "versions": [
+    "Node 26 LTS (2026-10-28, EOL 2029-04-30); 24 maintenance; 22 until 2027-04-30; one major per year from Node 27"
+  ],
+  "sources": [
+    "https://nodejs.org/en/about/previous-releases",
+    "https://nodejs.org/api/"
+  ],
+  "prompts": [
+    "Design the REST resources and error format for an orders API.",
+    "Add graceful shutdown and structured logging."
+  ],
+  "pairs_with": [
+    "express",
+    "typescript",
+    "postgres"
+  ]
+}
