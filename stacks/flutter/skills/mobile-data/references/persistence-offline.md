@@ -1,5 +1,7 @@
 # Persistence, Offline-First and Synchronization
 
+Read when: choosing storage, designing outbox, conflict and sync policy.
+
 ## 1. Pick storage by data shape and sensitivity
 
 | Need | Suitable approach | Examples |

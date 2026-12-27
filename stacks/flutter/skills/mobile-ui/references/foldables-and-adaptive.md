@@ -1,6 +1,8 @@
-## 2. Foldable and large-screen UI/UX (cross-platform)
+# Foldable and large-screen UI/UX (cross-platform)
 
-See the `mobile-ui-ux` skill section "Foldables and large screens" for the checklist. Summary below.
+Read when: you need cross-platform foldable/large-screen guidance or Compose/SwiftUI equivalents. Flutter-only detail: see the adaptive skill.
+
+Summary below.
 
 ### Why it is mandatory now
 

@@ -1,55 +1,39 @@
 ---
 name: typescript-patterns
-description: Use when solving advanced TypeScript typing problems: generics, conditional and mapped types, discriminated unions, branded types, zod/valibot inference, module boundaries and type-safe APIs.
+description: Use for advanced TypeScript typing: generics, conditional/mapped/template types, discriminated unions, branded IDs, Result types, zod/valibot validation at boundaries and type-safe APIs.
 ---
+
 # TypeScript patterns
 
-## Model the domain with unions
-```ts
-type Result<T, E = Error> = { ok: true; value: T } | { ok: false; error: E };
+## Quick rules
+- Model state with discriminated unions, not boolean flags or optional-field bags; end every `switch` with an `assertNever(x: never)` default.
+- External data is `unknown` until parsed by a runtime schema (zod, valibot, ArkType, Ajv); infer the type from the schema (`z.infer`), distinguish `z.input` and output types; never `as` a `req.body`.
+- Validate env at startup (`Env.parse(process.env)`), fail fast, never log it.
+- Brand IDs and units (`UserId`, `Cents`) with one validated constructor each.
+- Expected domain failures: `Result<T, E>` with a typed error union; bugs and infra failures throw; `catch (e)` is `unknown`, narrow it.
+- Generics: constrain, let inference work, every type parameter appears at least twice, use `const` type parameters for literal inference, `NoInfer` to block wrong inference sites.
+- Prefer `interface extends` over long `&` chains; annotate exported return types; keep conditional types small and tested.
+- Distributive conditional types: wrap in `[T] extends [U]` to prevent distribution.
+- `satisfies` validates without widening; `as const` + `keyof typeof` derives types from values (single source of truth).
+- Method parameter bivariance: declare callbacks as properties (`onChange: (v: T) => void`) for strict checking.
+- Type-test public APIs (`expectTypeOf`, `@ts-expect-error`), and measure checker cost when types get deep.
+- Reject unknown keys at trust boundaries (`.strict()`), cap sizes, return stable problem-details errors.
+- Share DTO schemas between client and server through one package; don't ship server-only schemas to the browser.
+- Avoid `enum`; use `as const` objects. Module augmentation only in one documented `types/` file.
 
-type Shape =
-  | { kind: "circle"; r: number }
-  | { kind: "rect"; w: number; h: number };
+## Decision table
+| Need | Use |
+|---|---|
+| Different output type per input literal | generic with lookup table |
+| Two unrelated call shapes | overloads |
+| Closed set of variants | discriminated union |
+| Prevent ID mixups | branded type |
+| Validate + type input | schema + `infer` |
+| Type-safe full stack, TS both sides | shared schemas, tRPC/Hono RPC, or OpenAPI codegen |
 
-function area(s: Shape): number {
-  switch (s.kind) {
-    case "circle": return Math.PI * s.r ** 2;
-    case "rect": return s.w * s.h;
-    default: { const _exhaustive: never = s; return _exhaustive; }
-  }
-}
-```
-Discriminated unions beat optional-field bags and boolean flags. Add an exhaustiveness check (`never`) so new variants break the build. Use `satisfies` to check a value against a type without widening it.
-
-## Boundaries: parse, don't assume
-External data (HTTP, storage, env, `JSON.parse`) is `unknown`. Validate with a runtime schema (zod, valibot, arktype) and **infer the type from the schema** (`type User = z.infer<typeof UserSchema>`) so type and validator cannot drift. Inside the boundary, trust types.
-
-## Generics
-- Constrain (`<T extends { id: string }>`), let inference work (avoid explicit type args at call sites), keep generic parameters few. Default type params for ergonomics. Use `const` type parameters to infer literal types: `function tuple<const T extends readonly unknown[]>(x: T) {}`.
-- Prefer overloads or union params only when they reduce call-site noise; otherwise a generic function.
-- If a type needs more than a few lines of conditional logic, simplify the design: unreadable types are a bug.
-
-## Utility types worth knowing
-`Partial`, `Required`, `Readonly`, `Pick`, `Omit`, `Record`, `Extract`, `Exclude`, `NonNullable`, `ReturnType`, `Parameters`, `Awaited`, `Uppercase`/template literal types. Mapped types with key remapping (`as` clauses) and conditional types with `infer` are the advanced tools; use them in small, well-named helper types.
-
-## Branded types for IDs and units
-```ts
-type Brand<T, B extends string> = T & { readonly __brand: B };
-type UserId = Brand<string, "UserId">;
-const asUserId = (s: string) => s as UserId;   // single, validated conversion point
-```
-Prevents passing an `OrderId` where a `UserId` is expected.
-
-## Do and don't
-- `unknown` over `any`; narrow with `typeof`, `in`, `instanceof`, user-defined guards (`x is T`) and assertion functions. No blanket `as` casts; each `as` needs a reason. No `// @ts-ignore` (use `@ts-expect-error` with explanation when truly needed).
-- `interface` for object shapes that may be extended/merged, `type` for unions/intersections/mapped. Be consistent with the repo.
-- Prefer `readonly` arrays/props for inputs; `as const` objects + `keyof typeof` over enums for most cases; `enum`/`const enum` only if the repo uses them (mind `isolatedModules`/`erasableSyntaxOnly`).
-- Do not export types that leak internals; public API types are part of semver.
-- `import type` for type-only imports; `verbatimModuleSyntax` on; ESM with explicit extensions where the runtime requires them.
-
-## Performance of types
-Deep recursive conditional types and giant unions slow the checker: measure with `tsc --extendedDiagnostics`, split types, avoid unbounded recursion, and use project references/incremental builds in monorepos.
-
-## Done
-No new `any`/`as` without justification · exhaustiveness checks on unions · boundary data validated at runtime · `tsc --noEmit` clean.
+## References
+| File | Read when |
+|---|---|
+| `references/generics-conditional-types.md` | writing generic utilities, conditional/mapped/template types, type perf |
+| `references/domain-modeling-patterns.md` | unions, narrowing, brands, Result, builders, typed events |
+| `references/runtime-validation-boundaries.md` | zod/valibot schemas, env validation, shared contracts, typed fetch clients |

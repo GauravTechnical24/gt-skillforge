@@ -1,15 +1,37 @@
 ---
 name: web-testing
-description: Use to test web apps: Vitest/Jest unit tests, Testing Library component tests, Playwright end-to-end, accessibility and visual checks, CI setup.
+description: Use to test web apps: Vitest unit and component tests, Testing Library, MSW, Playwright end-to-end, accessibility and visual checks, flaky tests and CI quality gates.
 ---
 
 # Web testing
 
-- **Unit/component:** Vitest (Vite projects) or the project's runner; Testing Library: query by role/label/text, interact with `userEvent`, assert what users see; no implementation-detail assertions (state, class names).
-- **Mocking:** mock the network boundary (MSW) rather than internal modules; fake timers for time; no real network or clock.
-- **E2E:** Playwright for critical journeys (sign-in, checkout, core CRUD): role/label locators, auto-wait (no fixed sleeps), isolated test data, trace on first retry, run Chromium + WebKit + Firefox in CI as appropriate.
-- **Accessibility:** `@axe-core/playwright` or jest-axe on key pages; keyboard-only path in at least one E2E.
-- **Visual:** screenshot tests only for stable design-system components.
-- **Server code:** supertest-style HTTP tests or direct handler tests with a real test DB (containers/transactions rolled back), not mocks of the DB layer.
-- CI: install with the lockfile (`npm ci`), cache, run lint + typecheck + unit + build + e2e; upload Playwright traces on failure.
-- A bug fix gets a regression test. Flaky test → fix the cause (waits, data isolation), never blanket retries.
+## Quick rules
+- Pyramid: many unit/component tests, some integration (real DB/containers), few E2E for critical journeys (sign-in, checkout, core CRUD).
+- Component tests: query by role, label, then text (`getByTestId` last); `userEvent`, not `fireEvent`; assert what users see, never state or class names.
+- Mock at the network boundary with MSW (`onUnhandledRequest: "error"`); fake timers and fixed system time; no real network or clock in unit tests; don't mock the database driver in integration tests.
+- Vitest: share Vite config (`mergeConfig`), explicit imports (`globals: false`), `restoreMocks`/`unstubGlobals`, jsdom for DOM, node for server code, browser mode for layout/real events.
+- Playwright: role/label locators, web-first assertions, zero `waitForTimeout`, auth via a setup project and `storageState`, isolated test data per worker, trace on first retry, test the production build.
+- Accessibility: `@axe-core/playwright` on key pages and states; at least one keyboard-only journey.
+- Visual regression only for stable design-system pages, pinned OS/browser container, masked dynamic regions.
+- Every bug fix gets a regression test written red first.
+- Flaky test: fix the cause (waits, data isolation, order dependence); quarantine with a ticket; never blanket retries/timeouts.
+- CI: `npm ci`, cache, lint + typecheck + unit + build + e2e (sharded), upload reports/traces on failure, required checks on the protected branch.
+- Coverage gates apply to changed code; a global vanity percentage is not a quality signal.
+- Pin third-party CI actions (verify current versions); least-privilege `permissions`.
+- Time and locale deterministic (`TZ=UTC`, fixed locale); seeded random data.
+
+## Where to test what
+| Concern | Layer |
+|---|---|
+| Pure logic, validators | unit |
+| Rendering states, a11y roles, form behaviour | component |
+| API + DB behaviour | integration (supertest or fetch + container DB) |
+| Cross-page flows, auth, payments | Playwright |
+| Layout/pixels | visual tests or browser mode |
+
+## References
+| File | Read when |
+|---|---|
+| `references/vitest-unit-component.md` | Vitest config, Testing Library, mocking, timers, coverage, browser mode |
+| `references/playwright-e2e.md` | Playwright config, locators, auth state, fixtures, network stubbing, axe, debugging |
+| `references/ci-quality-gates.md` | CI pipeline, gates, sharding, flaky policy, test data, reports |

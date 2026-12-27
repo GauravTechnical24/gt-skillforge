@@ -38,3 +38,11 @@ Fix: <what changed>
 Regression test: <path>
 Checks: <commands + results>
 ```
+
+## References
+
+| File | Read when |
+|---|---|
+| `references/flutter-error-catalog.md` | a framework exception, overflow, lifecycle or plugin error message |
+| `references/build-and-dependency-failures.md` | pub, Gradle, Xcode, CocoaPods/SwiftPM or CI-only build failures |
+| `references/native-crash-debugging.md` | native crash, ANR, obfuscated or unsymbolicated traces |

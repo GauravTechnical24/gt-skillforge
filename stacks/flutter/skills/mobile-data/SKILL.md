@@ -43,8 +43,18 @@ Plan logout and account-switch cleanup. Encrypt only with a key-management plan.
 - Connectivity state is not proof of reachability. Background tasks are best effort. Push is a signal to reconcile, not data.
 - Payments and entitlements: states `draft → pending_verification → confirmed | failed | reversed`; only the trusted backend confirms.
 
-Read `references/persistence-offline.md` for outbox schema, conflict handling and read/write strategies. Read `references/api-checklist.md` when wiring a new API.
+Engine-level code lives in flutter-networking (dio, refresh, retry) and flutter-persistence (Drift, preferences, outbox implementation).
 
 ## Tests
 
 Success, malformed payload, timeout, 401 refresh, 5xx, retry limits, restart with pending outbox, duplicate delivery, conflict, data isolation between accounts, migration up.
+
+## References
+
+| File | Read when |
+|---|---|
+| `references/persistence-offline.md` | storage choice, outbox schema, conflict handling, read/write strategies |
+| `references/api-checklist.md` | wiring a new API endpoint |
+| `references/repository-patterns.md` | repository contracts, SWR/TTL reads, pagination, mapping, tests |
+| `references/serialization-and-models.md` | DTO/entity modelling, freezed/json_serializable, unions, dates, money |
+| `references/laravel-serverpod-integration.md` | Laravel REST or Serverpod client contract, errors, pagination, environments |

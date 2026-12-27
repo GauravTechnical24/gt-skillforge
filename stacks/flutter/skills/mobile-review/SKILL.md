@@ -40,3 +40,10 @@ Blockers: [path:line] issue → fix
 Majors / Minors:
 Verified: commands run and results
 ```
+
+## References
+
+| File | Read when |
+|---|---|
+| `references/flutter-review-checklists.md` | deep review of widgets, state, async, data, tests, build config |
+| `references/refactoring-playbook.md` | planning a refactor, strangler migrations, modularisation, cleanup |

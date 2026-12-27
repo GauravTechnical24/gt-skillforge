@@ -33,6 +33,14 @@ flutter test
 dart run build_runner build --delete-conflicting-outputs
 ```
 
-## References (open only when needed)
+## References
 
-- `references/versions.md` toolchain table · `references/details.md` Riverpod/Dart/build details · `references/dependencies.md` package defaults and how to add · `references/cheatsheet.md` commands
+| File | Read when |
+|---|---|
+| `references/versions.md` | toolchain table, Android/iOS minimums, release history |
+| `references/details.md` | Riverpod, Dart 3 and build details |
+| `references/dependencies.md` | package defaults and how to add them |
+| `references/cheatsheet.md` | command cheatsheet |
+| `references/widget-patterns.md` | writing/reviewing widgets, keys, slivers, rebuild control |
+| `references/codegen-and-lints.md` | build_runner, freezed/json, analysis_options, CI gates |
+| `references/migration-3-50.md` | upgrading to Flutter 3.50 (material_ui, AGP 9, UIScene, SwiftPM) |

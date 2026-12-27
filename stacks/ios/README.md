@@ -20,7 +20,7 @@ Use `--tools` to pick your agents (`agents` covers Codex, Gemini CLI, Copilot, C
 | `ios-data-release` | iOS persistence, privacy and App Store release: SwiftData/Core Data, Keychain, privacy manifest, permissions, signing, TestFlight. | 38 | 340 | - |
 | `ios-testing-ui` | testing or debugging an iOS app: Swift Testing and XCTest, async tests, UI tests, snapshot tests, Instruments, memory/leaks, performance metrics and CI with xcodebuild. | 47 | 763 | - |
 | `swift-concurrency` | Swift 6 concurrency: async/await, actors, @MainActor, Sendable, structured concurrency, strict-concurrency migration, data-race errors. | 40 | 328 | - |
-| `swiftui` | SwiftUI and iOS UI: views, @Observable state, navigation, adaptive layout (iPad, size classes, foldable), accessibility, Liquid Glass. | 37 | 386 | 171 |
+| `swiftui` | SwiftUI and iOS UI: views, @Observable state, navigation, adaptive layout (iPad, size classes, foldable), accessibility, Liquid Glass. | 37 | 386 | 4602 |
 
 Token numbers are estimates (characters / 4). Only the idle column is always loaded; a body loads when the task matches; references load on demand.
 

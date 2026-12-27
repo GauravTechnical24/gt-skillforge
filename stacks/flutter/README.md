@@ -3,7 +3,7 @@
 
 Feature-first Flutter apps with Riverpod, Material 3 and adaptive layouts (phones, tablets, foldables), plus the full mobile delivery loop: discover, plan, build, test, perf, security, release.
 
-Category: **mobile** · 16 skills · idle cost about **609 tokens** · starter `AGENTS.md` about 157 tokens · versions checked **2026-12-22**
+Category: **mobile** · 34 skills · idle cost about **1482 tokens** · starter `AGENTS.md` about 235 tokens · versions checked **2026-12-23**
 
 ## Install
 
@@ -17,22 +17,40 @@ Use `--tools` to pick your agents (`agents` covers Codex, Gemini CLI, Copilot, C
 
 | Skill | Use it when | Idle | Body | References |
 |---|---|---:|---:|---:|
-| `android-native` | Kotlin, Jetpack Compose, Gradle/AGP, AndroidManifest, permissions, Android 17 (API 37) behavior and Play target API, native or in Flutter android/. | 42 | 406 | 2381 |
-| `flutter-dart` | Flutter or Dart code: widgets, Riverpod, routing, Dart 3 features, lints, build flavors, Flutter 3.50 migration (material_ui, AGP 9, SPM). | 39 | 529 | 4214 |
-| `ios-native` | Swift, SwiftUI/UIKit, Xcode settings, Info.plist, entitlements, privacy manifests, iOS 27 SDK rules, native or in Flutter ios/. | 36 | 365 | 2230 |
-| `mobile-architecture` | to choose or enforce app structure: feature-first layout, layer boundaries, state management, DI, navigation, error model, and ADRs. | 38 | 589 | 4848 |
-| `mobile-data` | REST/GraphQL clients, auth tokens, serialization, local storage, offline-first sync, outbox, caching, retries and typed failures. | 37 | 733 | 1936 |
-| `mobile-debug` | to diagnose crashes, wrong behavior, layout overflow, build or dependency failures: reproduce, isolate, fix root cause, add a regression test. | 39 | 608 | - |
-| `mobile-discover` | first on an existing or unfamiliar mobile repo: inspect structure, versions and risks, then produce a map and plan. Read-only, no code edits. | 40 | 420 | - |
-| `mobile-feature` | to build a mobile feature end to end from a request or the feature prompt: inspect, plan, implement a vertical slice, test, report. | 37 | 509 | - |
-| `mobile-native` | to call platform APIs from Flutter or add plugins: Pigeon, MethodChannel, FFIgen/JNIgen, permissions, background work, push, widgets, platform views. | 41 | 465 | - |
-| `mobile-perf` | jank, slow startup, memory, battery, app size, list or image performance: measure first, fix the bottleneck, re-measure. | 34 | 497 | - |
-| `mobile-release` | before shipping to Play Store or App Store: version, signing, store requirements, CI, staged rollout, monitoring, rollback plan. | 36 | 584 | 940 |
-| `mobile-review` | to review a diff or plan a refactor: severity-ranked findings, scope control, honest validation status. Also run on your own diff before reporting. | 41 | 517 | - |
-| `mobile-security` | auth, secrets, storage, permissions, network security, WebViews, deep links, logging/privacy and a pre-release security review. | 37 | 601 | 1465 |
-| `mobile-setup` | creating a new Flutter or native mobile project: toolchain check, lints, flavors, l10n, CI, dependency rationale and a verified baseline. | 39 | 526 | 792 |
-| `mobile-test` | to write or run unit, widget/UI and integration tests, and the validation gate (format, analyze, test, build) before calling work done. | 37 | 639 | 1263 |
-| `mobile-ui` | screens, components, theming, accessibility and adaptive layouts including foldables, tablets, resizable windows and multi-window. | 36 | 736 | 2099 |
+| `android-native` | Kotlin, Jetpack Compose, Gradle/AGP, AndroidManifest, permissions, Android 17 (API 37) behavior and Play target API, native or in Flutter android/. | 42 | 497 | 5477 |
+| `dart-async` | Dart async code: Future, Stream, isolates, cancellation, timers, debounce, background work, and avoiding jank, leaks and races in Flutter apps. | 40 | 469 | 3434 |
+| `dart-cli-server` | pure Dart command-line tools, shelf/Dart Frog/Serverpod backends, shared Dart packages, pub workspaces, compile to native, Docker and publishing to pub.dev. | 44 | 794 | 4702 |
+| `dart-language` | writing or reviewing Dart 3 code: null safety, sealed classes, records, patterns, extension types, immutability, error modelling, collections, lints. | 42 | 480 | 7947 |
+| `flutter-a11y-i18n` | Flutter accessibility and localization: Semantics, TalkBack/VoiceOver, tap targets, text scaling, contrast, ARB/gen-l10n, plurals, RTL, locale switching, date/number formatting and a11y tests. | 54 | 1001 | 5242 |
+| `flutter-adaptive` | responsive and adaptive Flutter layouts: window size classes, Flex/Wrap/Grid layouts, rail/bar navigation, list-detail panes, foldable hinge and posture, large screens, keyboard and mouse input. | 54 | 1027 | 5226 |
+| `flutter-animation` | Flutter animation and motion: implicit/explicit animations, hero and page transitions, Rive and Lottie, springs, staggered effects, animation performance and reduced-motion support. | 51 | 1045 | 5128 |
+| `flutter-auth` | Flutter authentication: login/signup/logout, session restore, Riverpod auth state with router guards, social/OIDC sign-in, biometrics, account deletion, and Laravel or Serverpod backend auth. | 52 | 916 | 5449 |
+| `flutter-dart` | Flutter or Dart code: widgets, Riverpod, routing, Dart 3 features, lints, build flavors, Flutter 3.50 migration (material_ui, AGP 9, SPM). | 39 | 623 | 8573 |
+| `flutter-forms` | Flutter forms and input: Form/TextFormField validation, focus and keyboard handling, autofill, formatters, server-side errors, multi-step forms, double-submit protection and form tests. | 51 | 1004 | 4868 |
+| `flutter-networking` | Flutter HTTP clients: dio/http setup, interceptors, token refresh, retries, cancellation, error mapping, uploads, codegen clients, and Laravel REST or Serverpod client integration. | 51 | 913 | 6200 |
+| `flutter-persistence` | Flutter local storage: Drift (SQLite) schemas and migrations, shared_preferences, secure storage, caching, file storage, offline-first sync with an outbox, and storage tests. | 50 | 952 | 5995 |
+| `flutter-push` | Flutter push notifications: Firebase Cloud Messaging and APNs setup, permissions, token registration, foreground/background/terminated handling, local notifications, channels, and notification deep links. | 56 | 997 | 4260 |
+| `flutter-routing` | Flutter navigation with go_router: route tables, typed routes, auth guards and redirects, shell/tab routes, deep and universal links, URL parameters, navigator keys, and testing routes. | 52 | 901 | 4773 |
+| `flutter-state` | Flutter state management: Riverpod 3 (Notifier, AsyncNotifier, codegen, mutations, retry, testing), Bloc/Cubit, choosing between them, and migrating from Riverpod 2, Provider or StateNotifier. | 53 | 1094 | 8051 |
+| `flutter-theming` | Flutter theming and design systems: Material 3 ColorScheme, typography, ThemeExtension tokens, dark mode, dynamic color, component themes, and migrating to material_ui in Flutter 3.50. | 51 | 945 | 4877 |
+| `flutter-upgrade` | to upgrade Flutter/Dart SDK versions, dependencies and Android/iOS toolchains safely: breaking-change triage, deprecation fixes, rollback plan, dependency hygiene. | 45 | 825 | 4313 |
+| `flutter-web-desktop` | Flutter web (Wasm, CanvasKit, PWA, SEO, hosting) and desktop (Windows, macOS, Linux: windowing, menus, shortcuts, packaging, signing, updates). | 42 | 825 | 4602 |
+| `ios-native` | Swift, SwiftUI/UIKit, Xcode settings, Info.plist, entitlements, privacy manifests, iOS 27 SDK rules, native or in Flutter ios/. | 36 | 456 | 4792 |
+| `mobile-architecture` | to choose or enforce app structure: feature-first layout, layer boundaries, state management, DI, navigation, error model, and ADRs. | 38 | 767 | 9278 |
+| `mobile-ci-cd` | Flutter flavors/environments, release pipelines on GitHub Actions, Codemagic or fastlane, signing secrets, build numbers and automated store uploads. | 42 | 676 | 4579 |
+| `mobile-data` | REST/GraphQL clients, auth tokens, serialization, local storage, offline-first sync, outbox, caching, retries and typed failures. | 37 | 870 | 6028 |
+| `mobile-debug` | to diagnose crashes, wrong behavior, layout overflow, build or dependency failures: reproduce, isolate, fix root cause, add a regression test. | 39 | 702 | 4108 |
+| `mobile-discover` | first on an existing or unfamiliar mobile repo: inspect structure, versions and risks, then produce a map and plan. Read-only, no code edits. | 40 | 488 | 2800 |
+| `mobile-feature` | to build a mobile feature end to end from a request or the feature prompt: inspect, plan, implement a vertical slice, test, report. | 37 | 610 | 2592 |
+| `mobile-native` | to call platform APIs from Flutter or add plugins: Pigeon, MethodChannel, FFIgen/JNIgen, permissions, background work, push, widgets, platform views. | 41 | 559 | 4358 |
+| `mobile-observability` | to add crash reporting, analytics, logging, tracing, performance monitoring, remote config and release health (Crashlytics, Sentry) to a Flutter app. | 43 | 659 | 4233 |
+| `mobile-perf` | jank, slow startup, memory, battery, app size, list or image performance: measure first, fix the bottleneck, re-measure. | 34 | 615 | 5589 |
+| `mobile-release` | before shipping to Play Store or App Store: version, signing, store requirements, CI, staged rollout, monitoring, rollback plan. | 36 | 681 | 4850 |
+| `mobile-review` | to review a diff or plan a refactor: severity-ranked findings, scope control, honest validation status. Also run on your own diff before reporting. | 41 | 584 | 2557 |
+| `mobile-security` | auth, secrets, storage, permissions, network security, WebViews, deep links, logging/privacy and a pre-release security review. | 37 | 691 | 5703 |
+| `mobile-setup` | creating a new Flutter or native mobile project: toolchain check, lints, flavors, l10n, CI, dependency rationale and a verified baseline. | 39 | 616 | 3848 |
+| `mobile-test` | to write or run unit, widget/UI and integration tests, and the validation gate (format, analyze, test, build) before calling work done. | 37 | 719 | 5544 |
+| `mobile-ui` | screens, components, theming, accessibility and adaptive layouts including foldables, tablets, resizable windows and multi-window. | 36 | 849 | 5043 |
 
 Token numbers are estimates (characters / 4). Only the idle column is always loaded; a body loads when the task matches; references load on demand.
 
@@ -40,6 +58,7 @@ Token numbers are estimates (characters / 4). Only the idle column is always loa
 
 - Flutter 3.50 / Dart 3.14
 - Android 17 = API 37; Play requires targetSdk 36 since 2026-08-31
+- Seen 2026-12: go_router 18.2.1, flutter_bloc 9.1.4, flutter_riverpod 3.4.1 (riverpod_annotation 4.x); other packages (dio, drift, firebase, rive) unverified
 - Package versions are not pinned here: run `flutter pub add <pkg>` so pub.dev resolves the current one
 
 ## Try these prompts
@@ -56,7 +75,14 @@ These are separate stacks; install them only if your project uses them: `android
 
 - https://docs.flutter.dev/ai/agent-skills (official Flutter and Dart skills: github.com/flutter/agent-plugins, a good companion)
 - https://docs.flutter.dev/release/whats-new
+- https://riverpod.dev/docs/3.0_migration
+- https://pub.dev/packages/go_router/changelog
 - https://developer.android.com/tools/agents/android-skills
+- https://dart.dev/guides/whats-new
+- https://docs.flutter.dev/platform-integration/web
+- https://docs.flutter.dev/deployment/flavors
+- https://docs.flutter.dev/release/breaking-changes
+- https://dart.dev/tools/pub/workspaces
 
 ## Updating this stack
 

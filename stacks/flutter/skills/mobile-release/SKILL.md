@@ -39,4 +39,12 @@ Monitor crash-free rate, ANRs, startup, key funnels for 24-72 h; rollback plan =
 
 ## Output
 
-Checklist with ✔/✘, blockers, exact commands run, store items needing a human (console forms, screenshots, review notes). Read `references/store-requirements.md` for dated requirements and sources.
+Checklist with ✔/✘, blockers, exact commands run, store items needing a human (console forms, screenshots, review notes). 
+## References
+
+| File | Read when |
+|---|---|
+| `references/store-requirements.md` | dated store/toolchain requirements and sources |
+| `references/versioning-and-rollout.md` | version/build numbers, branching, staged rollout, rollback, forced update |
+| `references/play-store-release.md` | Play signing, AAB, console forms, supply automation, policy |
+| `references/app-store-release.md` | iOS signing, TestFlight, App Store Connect, review guidelines, fastlane |

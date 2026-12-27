@@ -24,3 +24,11 @@ Prefer, in order: a well-maintained plugin → Pigeon (typed channel) → FFIgen
 - Federated plugin layout if publishing; keep platform code minimal and documented.
 
 Read `android-native` and `ios-native` for platform specifics, and `flutter-dart/references/versions.md` for toolchain minimums.
+
+## References
+
+| File | Read when |
+|---|---|
+| `references/pigeon-and-channels.md` | typed host/Flutter APIs, EventChannel, error codes, raw MethodChannel |
+| `references/ffi-jnigen-ffigen.md` | C/ObjC/Java interop, ffigen/jnigen config, native assets hooks, memory rules |
+| `references/federated-plugins.md` | authoring/publishing plugins and packages, federated layout |

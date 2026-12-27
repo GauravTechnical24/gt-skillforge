@@ -33,8 +33,16 @@ Native: Android Studio Compose template (compileSdk 37, target per Play rules); 
 7. Localization (ARB / strings.xml / String Catalog) and accessibility defaults.
 8. CI: format, analyze, test, build. Pin Flutter, JDK, Xcode versions.
 9. README, CHANGELOG, `.env.example` placeholders, `docs/adr/` for decisions.
-10. Add only justified packages; see the dependency rule in AGENTS.md. For detail read `references/project-setup.md`.
+10. Add only justified packages; see the dependency rule in AGENTS.md. Details in the references below.
 
 ## 5. Verify and report
 
 App launches on Android emulator and iOS simulator; `flutter analyze` and `flutter test` pass (include one sample test); CI green. Report versions, structure, and decisions needing confirmation.
+
+## References
+
+| File | Read when |
+|---|---|
+| `references/project-setup.md` | environment discovery, create command, dependencies, baseline repo files |
+| `references/bootstrap-and-config.md` | main/bootstrap, dart-define config, flavors, splash/icons, build metadata |
+| `references/ci-github-actions.md` | CI workflow, caching, pinning, test matrix, signing hand-off |

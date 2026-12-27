@@ -3,7 +3,7 @@
 
 Jetpack Compose UI, ViewModel and Hilt architecture, Room, Gradle with version catalogs, R8 and Play release.
 
-Category: **mobile** · 4 skills · idle cost about **163 tokens** · starter `AGENTS.md` about 125 tokens · versions checked **2026-12-22**
+Category: **mobile** · 9 skills · idle cost about **417 tokens** · starter `AGENTS.md` about 169 tokens · versions checked **2026-12-25**
 
 ## Install
 
@@ -17,17 +17,23 @@ Use `--tools` to pick your agents (`agents` covers Codex, Gemini CLI, Copilot, C
 
 | Skill | Use it when | Idle | Body | References |
 |---|---|---:|---:|---:|
-| `android-architecture` | Android app structure: ViewModel, Kotlin coroutines/Flow, Hilt, Room, DataStore, WorkManager, navigation, offline-first repositories. | 40 | 478 | - |
-| `android-compose` | Jetpack Compose UI on Android: state, Material 3, adaptive layouts for phones, tablets and foldables, previews, accessibility, performance. | 40 | 431 | 190 |
-| `android-gradle` | Android build config: AGP 9, Gradle, Kotlin, version catalogs, signing, R8, manifest, Play target API and release bundles. | 36 | 398 | - |
-| `android-testing-perf` | testing or profiling a native Android app: unit tests, Compose UI tests, Hilt test setup, Macrobenchmark, Baseline Profiles, R8 checks, ANRs, memory and startup. | 47 | 774 | - |
+| `android-architecture` | Android app structure: ViewModel, Kotlin coroutines/Flow, Hilt, Room, DataStore, WorkManager, navigation, offline-first repositories. | 40 | 568 | 3975 |
+| `android-background-work` | Android background tasks: WorkManager (periodic, expedited, chained), foreground services and types, alarms, Doze limits, notifications, boot and sync work, job constraints. | 51 | 786 | 2819 |
+| `android-compose` | Jetpack Compose UI on Android: state, Material 3, adaptive layouts for phones, tablets and foldables, previews, accessibility, performance. | 40 | 534 | 4300 |
+| `android-gradle` | Android build config: AGP 9, Gradle, Kotlin, version catalogs, signing, R8, manifest, Play target API and release bundles. | 36 | 488 | 4093 |
+| `android-navigation` | Android Compose navigation: Navigation 3 back stacks, type-safe Navigation Compose routes, deep links, nested graphs, adaptive scenes, results, auth gating, predictive back. | 49 | 648 | 3002 |
+| `android-networking` | Android HTTP and API clients: Retrofit/OkHttp or Ktor, kotlinx.serialization, auth interceptors, token refresh, caching, retries, error mapping, certificate pinning, network tests. | 51 | 731 | 3051 |
+| `android-play-release` | to ship an Android app: Play Console tracks and staged rollouts, app bundles, Play App Signing, CI/CD with GitHub Actions or Fastlane, release checks, policy declarations, vitals monitoring. | 53 | 739 | 3050 |
+| `android-security` | Android app security: Keystore and encrypted storage, biometrics, Credential Manager and passkeys, WebView, intents and exported components, Play Integrity, OWASP MASVS review. | 50 | 916 | 3195 |
+| `android-testing-perf` | testing or profiling a native Android app: unit tests, Compose UI tests, Hilt test setup, Macrobenchmark, Baseline Profiles, R8 checks, ANRs, memory and startup. | 47 | 850 | 2880 |
 
 Token numbers are estimates (characters / 4). Only the idle column is always loaded; a body loads when the task matches; references load on demand.
 
 ## Versions checked
 
 - Android 17 = API 37; targetSdk 36 required on Play since 2026-08-31, API 37 by Aug 2027
-- AGP 9 migration notes live in the compose and gradle skills
+- AGP 9.x with built-in Kotlin, Gradle 9.5+, Kotlin 2.4.x
+- Compose BOM 2026.12.00; Navigation 3 1.2.2; Room 2.8.5; WorkManager 2.12.0; Hilt (androidx) 1.4.0; DataStore 1.3.0
 
 ## Try these prompts
 
@@ -42,6 +48,9 @@ These are separate stacks; install them only if your project uses them: `kotlin`
 
 - https://developer.android.com/tools/agents/android-skills (official Android skills, installed with the Android CLI)
 - https://developer.android.com/about/versions
+- https://developer.android.com/jetpack/androidx/versions
+- https://developer.android.com/guide/navigation/navigation-3
+- https://developer.android.com/guide/navigation/navigation-3/save-state
 
 ## Updating this stack
 

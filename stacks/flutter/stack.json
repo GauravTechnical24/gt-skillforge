@@ -2,16 +2,24 @@
   "title": "Flutter and Dart",
   "category": "mobile",
   "summary": "Feature-first Flutter apps with Riverpod, Material 3 and adaptive layouts (phones, tablets, foldables), plus the full mobile delivery loop: discover, plan, build, test, perf, security, release.",
-  "verified": "2026-12-22",
+  "verified": "2026-12-23",
   "versions": [
     "Flutter 3.50 / Dart 3.14",
     "Android 17 = API 37; Play requires targetSdk 36 since 2026-08-31",
+    "Seen 2026-12: go_router 18.2.1, flutter_bloc 9.1.4, flutter_riverpod 3.4.1 (riverpod_annotation 4.x); other packages (dio, drift, firebase, rive) unverified",
     "Package versions are not pinned here: run `flutter pub add <pkg>` so pub.dev resolves the current one"
   ],
   "sources": [
     "https://docs.flutter.dev/ai/agent-skills (official Flutter and Dart skills: github.com/flutter/agent-plugins, a good companion)",
     "https://docs.flutter.dev/release/whats-new",
-    "https://developer.android.com/tools/agents/android-skills"
+    "https://riverpod.dev/docs/3.0_migration",
+    "https://pub.dev/packages/go_router/changelog",
+    "https://developer.android.com/tools/agents/android-skills",
+    "https://dart.dev/guides/whats-new",
+    "https://docs.flutter.dev/platform-integration/web",
+    "https://docs.flutter.dev/deployment/flavors",
+    "https://docs.flutter.dev/release/breaking-changes",
+    "https://dart.dev/tools/pub/workspaces"
   ],
   "prompts": [
     "Use mobile-discover to map this Flutter project, then propose a plan for a favourites feature.",

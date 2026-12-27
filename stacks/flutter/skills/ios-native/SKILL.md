@@ -22,6 +22,12 @@ xcodebuild -scheme App -destination 'platform=iOS Simulator,name=<installed devi
 xcrun simctl list devices
 ```
 
-## References (open only when needed)
+## References
 
-`references/versions.md` · `references/details.md` iOS 27 changes and Flutter ios/ notes · `references/cheatsheet.md`
+| File | Read when |
+|---|---|
+| `references/versions.md` | exact Xcode, SDK and requirement versions |
+| `references/details.md` | iOS 27 changes, Swift 6, project checklist |
+| `references/cheatsheet.md` | commands, scene manifest, plist strings, App Store checks |
+| `references/flutter-ios-integration.md` | editing ios/ in Flutter: Info.plist, universal links, push, extensions, SwiftPM, add-to-app |
+| `references/swift-swiftui-patterns.md` | native Swift/SwiftUI, Observation, concurrency, tests |

@@ -1,5 +1,7 @@
 # API integration checklist
 
+Read when: wiring a new endpoint.
+
 Before wiring a new endpoint:
 - [ ] Real contract read (OpenAPI/schema/backend code); required vs optional fields, enums, nullability, date and money formats noted.
 - [ ] Auth: which token, scopes, refresh behavior; what a 401 vs 403 means here.

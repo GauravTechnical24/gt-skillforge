@@ -1,5 +1,7 @@
 # Practical Code Examples
 
+Read when: you need Result, repository, Riverpod, optimistic update or command-pattern code.
+
 These examples show patterns, not a complete runnable project. Replace illustrative types with your project's chosen packages and verified APIs.
 
 ## 1. Result type

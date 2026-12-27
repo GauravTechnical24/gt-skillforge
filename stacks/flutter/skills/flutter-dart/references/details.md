@@ -1,5 +1,7 @@
 # Flutter 3.50 / Dart 3.14 details (snapshot 2026-12-21)
 
+Read when: Riverpod, Dart 3 and build details for Flutter 3.50.
+
 # Flutter Development (baseline: Flutter 3.50)
 
 ## What changed recently (know this)

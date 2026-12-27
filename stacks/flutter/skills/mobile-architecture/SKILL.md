@@ -37,4 +37,17 @@ Flutter: Riverpod 3 (`Notifier`/`AsyncNotifier`, `ref.watch` in build, `ref.read
 
 ## When asked to design
 
-Output: boundaries, data flow diagram (text), state shape, error model, test strategy, risks. Read `references/architecture.md` for the detailed rules and `references/examples.md` for Result, repository contract, Riverpod, optimistic update and command-pattern code.
+Output: boundaries, data flow diagram (text), state shape, error model, test strategy, risks.
+
+Related skills: flutter-state (providers, Bloc), flutter-routing, flutter-networking, flutter-persistence, flutter-auth, flutter-theming, flutter-adaptive.
+
+## References
+
+| File | Read when |
+|---|---|
+| `references/architecture.md` | detailed layer rules, DTO/entity/UI state, DI, SOLID, ADR format |
+| `references/examples.md` | Result type, repository contract, Riverpod, optimistic update, command pattern code |
+| `references/development-standards.md` | naming, widget/state/data rules, review checklist |
+| `references/feature-templates.md` | scaffolding a feature: tree plus domain/data/presentation/route code and tests |
+| `references/modularization-and-boundaries.md` | splitting into packages/workspaces, enforcing imports, ADR practice |
+| `references/error-handling-and-observability.md` | Failure model, global error hooks, logging, crash reporting, UI error mapping |

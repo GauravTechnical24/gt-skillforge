@@ -40,4 +40,13 @@ Deterministic (no real network, clock or unseeded random; use fakes and fake tim
 - Do not edit or delete a test to pass unless the requirement changed (explain).
 - Environment limits (no simulator, no device) go under "Not verified".
 
-Report with `.ai/templates/validation-report.md` (if present). Read `references/testing-quality.md` for the full scenario list, CI gate and release checklist.
+Report with `.ai/templates/validation-report.md` (if present).
+
+## References
+
+| File | Read when |
+|---|---|
+| `references/testing-quality.md` | scenario list, CI gate, release checklist |
+| `references/widget-testing.md` | `testWidgets`, pump timing, finders, fakes, channel stubs |
+| `references/golden-integration-patrol.md` | goldens, `integration_test`, Patrol, device farms, flakes |
+| `references/mocking-coverage-ci.md` | coverage, tags, fixtures, builders, CI test job |

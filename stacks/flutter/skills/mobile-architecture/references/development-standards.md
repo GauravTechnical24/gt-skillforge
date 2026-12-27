@@ -1,5 +1,7 @@
 # Development Standards and Coding Rules
 
+Read when: reviewing code against naming, widget, state and data rules.
+
 ## Naming
 
 - Types: `UpperCamelCase` (`CustomerRepository`).

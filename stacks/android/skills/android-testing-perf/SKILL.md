@@ -34,5 +34,11 @@ Test loading, success, empty, error, retry, and process-death restore (`SavedSta
 ## Profilers
 Android Studio profilers, Perfetto traces (system tracing), `adb shell dumpsys gfxinfo <pkg>` for frames, Play Console Android vitals for field data.
 
+## References
+| File | Read when |
+|---|---|
+| `references/testing-recipes.md` | dependencies, dispatcher rule, Turbine, Compose/Room/Worker/network tests, managed devices |
+| `references/baseline-profiles-benchmarks.md` | Baseline/Startup Profiles, Macrobenchmark, startup fixes, tracing, Play vitals |
+
 ## Done
 Unit + UI tests for the changed screen · release build smoke-tested with R8 · no new main-thread I/O · benchmark numbers compared before/after for perf work.

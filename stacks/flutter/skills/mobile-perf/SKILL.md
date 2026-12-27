@@ -32,3 +32,12 @@ Never optimize without a measurement. Record baseline, change one thing, measure
 
 - Do not add caching, isolates or `RepaintBoundary` speculatively.
 - Report before/after numbers with device and mode. If you could not measure, say "not measured".
+
+## References
+
+| File | Read when |
+|---|---|
+| `references/devtools-profiling.md` | starting an investigation, reading frame timelines, perf tests in CI |
+| `references/rebuilds-lists-images.md` | rebuilds, list/grid jank, image decode, layout and animation cost |
+| `references/impeller-shader-jank.md` | raster-thread cost, Impeller flags, custom shaders, saveLayer |
+| `references/memory-startup-size.md` | leaks, cold start, app size analysis, battery and network |

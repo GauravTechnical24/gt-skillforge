@@ -1,5 +1,7 @@
 # Flutter Application Architecture
 
+Read when: designing or reviewing layers, DTO/entity/UI state, DI, error states.
+
 ## 1. Core idea in plain language
 
 Architecture is the set of boundaries that decides where code belongs and how parts communicate. Good architecture makes a change local: changing an API client should not force changes to screen widgets; changing a screen should not change database code.

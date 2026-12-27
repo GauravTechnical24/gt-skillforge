@@ -46,3 +46,12 @@ Criteria: ✔/✘ each
 Checks: <commands + results>
 Not verified / follow-ups:
 ```
+
+Skills by step: flutter-state, flutter-routing, flutter-forms, flutter-networking, flutter-persistence, flutter-auth, flutter-push as the feature requires.
+
+## References
+
+| File | Read when |
+|---|---|
+| `references/worked-example-favorites.md` | a complete vertical slice with optimistic update and tests |
+| `references/definition-of-done.md` | DoD table, state matrix, PR template, review heuristics |

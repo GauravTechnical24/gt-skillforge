@@ -1,5 +1,7 @@
 # Flutter / Dart Reference (snapshot 2026-12-21)
 
+Read when: you need exact toolchain minimums, release history or key package versions.
+
 ## Current stable
 
 | Item | Value | Source |

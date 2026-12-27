@@ -1,5 +1,7 @@
 # Dependencies and Foldable UI/UX Guide
 
+Read when: choosing/adding packages and checking toolchain versions.
+
 Snapshot 2026-12-21. Items marked (unverified) were not confirmed against a primary source.
 
 ## 1. Dependencies and tools (verified where stated)

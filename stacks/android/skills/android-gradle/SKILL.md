@@ -16,4 +16,11 @@ description: Use for Android build config: AGP 9, Gradle, Kotlin, version catalo
 - Speed: configuration cache, build cache, `org.gradle.parallel=true`; `./gradlew --scan` or profile before tuning.
 
 Commands: `./gradlew :app:assembleDebug :app:lintDebug :app:testDebugUnitTest`, `./gradlew dependencies --configuration releaseRuntimeClasspath`.
-Version facts: `android-compose/references/versions.md`. A Flutter project's `android/` folder follows the same minimum SDK rules.
+A Flutter project's `android/` folder follows the same minimum SDK rules. Shipping: android-play-release.
+
+## References
+| File | Read when |
+|---|---|
+| `references/version-catalog-convention-plugins.md` | catalog layout, multi-module settings, convention plugins, build speed |
+| `references/r8-signing-release.md` | build types, signing, R8 keep rules, flavors, 16 KB, release verification |
+| `references/agp9-migration.md` | upgrading AGP/Gradle/Kotlin, built-in Kotlin, API 37 bump |

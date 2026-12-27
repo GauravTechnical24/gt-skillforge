@@ -1,5 +1,7 @@
 # Flutter Cheatsheet
 
+Read when: daily Flutter/Dart commands and flags.
+
 ## Daily commands
 
 ```

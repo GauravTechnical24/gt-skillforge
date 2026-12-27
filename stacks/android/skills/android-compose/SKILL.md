@@ -15,4 +15,12 @@ description: Use for Jetpack Compose UI on Android: state, Material 3, adaptive 
 - Accessibility: `contentDescription`/`semantics`, 48dp touch targets, 200% font scale, TalkBack order, `Modifier.clearAndSetSemantics` sparingly.
 - Test with `createComposeRule()`; screenshot-test key states.
 
-Versions and Android 17 changes: `references/versions.md`. For ViewModel/Hilt/Room/DataStore see `android-architecture`; for build config see `android-gradle`.
+Related skills: android-architecture (ViewModel, Hilt, Room), android-navigation, android-gradle, android-testing-perf.
+
+## References
+| File | Read when |
+|---|---|
+| `references/state-and-effects.md` | screen state, events, effects, recomposition and stability |
+| `references/adaptive-foldable.md` | size classes, list-detail, navigation suite, foldable postures, large screens |
+| `references/theming-accessibility.md` | Material 3 theme, edge-to-edge insets, TalkBack, font scale, localization, RTL |
+| `references/versions.md` | Compose/Android 17 versions and dates |

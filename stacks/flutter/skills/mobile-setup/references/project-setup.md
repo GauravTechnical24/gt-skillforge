@@ -1,5 +1,7 @@
 # New Flutter Project Setup and Configuration
 
+Read when: creating a new project and baseline files.
+
 ## 1. Discover environment first
 
 Run and record:

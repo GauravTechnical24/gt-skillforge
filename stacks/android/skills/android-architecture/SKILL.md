@@ -17,4 +17,11 @@ Layers: UI (Compose) → ViewModel (UI state, events) → repository (single sou
 - **Offline-first:** local DB is the truth; writes queued and retried idempotently; show pending/stale state.
 - **Tests:** JUnit + MockK/Turbine for ViewModels and repositories with fake data sources; Room in-memory DB tests.
 
-Verify current library versions at developer.android.com/jetpack/androidx/versions before pinning. For offline-first sync and secure storage see the official Android guidance; for sync and security detail.
+Verify current library versions at developer.android.com/jetpack/androidx/versions before pinning. Related skills: android-navigation, android-networking, android-background-work, android-security.
+
+## References
+| File | Read when |
+|---|---|
+| `references/viewmodel-repository-patterns.md` | module layout, ViewModel/repository code, error model, offline-first writes |
+| `references/hilt.md` | Hilt setup with KSP, modules, scopes, assisted injection, Hilt tests |
+| `references/room-datastore.md` | Room entities/DAOs/migrations/encryption, DataStore patterns |

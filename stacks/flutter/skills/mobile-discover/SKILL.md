@@ -31,3 +31,10 @@ Findings (severity-ranked, path:line):
 Upgrade path (ordered, with risk):
 Open questions:
 ```
+
+## References
+
+| File | Read when |
+|---|---|
+| `references/audit-commands.md` | exact read-only commands and greps for versions, structure, risks, health |
+| `references/risk-catalog-and-plan.md` | severity scale, risk catalog, upgrade path and feature plan templates |

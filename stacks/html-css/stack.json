@@ -1,19 +1,26 @@
 {
   "title": "HTML and modern CSS",
   "category": "frontend",
-  "summary": "Semantic, accessible HTML and modern CSS: layout, container queries, cascade layers, Tailwind 4, responsive design.",
-  "verified": "2026-12-22",
+  "summary": "Semantic, accessible HTML, forms, SEO and performance; modern CSS: layers, container queries, view transitions, design tokens, Tailwind 4.",
+  "verified": "2026-12-25",
   "versions": [
-    "Tailwind 4.3.x (CSS-first config)",
-    "Baseline features: container queries, :has(), cascade layers, nesting, view transitions"
+    "Tailwind 4.3.x (CSS-first config); browsers Safari 16.4+, Chrome 111+, Firefox 128+",
+    "WCAG 2.2 AA; Core Web Vitals LCP 2.5 s, INP 200 ms, CLS 0.1",
+    "Baseline features: container queries, :has(), cascade layers, nesting, same-document view transitions; @scope, anchor positioning, scroll-driven animations marked (verify)"
   ],
   "sources": [
     "https://web.dev/baseline",
-    "https://tailwindcss.com/docs"
+    "https://web.dev/vitals",
+    "https://tailwindcss.com/docs",
+    "https://www.w3.org/TR/WCAG22/",
+    "https://developer.mozilla.org/",
+    "https://developers.google.com/search/docs"
   ],
   "prompts": [
     "Rebuild this page with semantic HTML and fix the accessibility issues.",
-    "Convert this layout to container queries."
+    "Convert this layout to container queries.",
+    "Add light and dark themes with design tokens and no flash on load.",
+    "Why is LCP slow on this page? Fix it and show before/after."
   ],
   "pairs_with": [
     "javascript",

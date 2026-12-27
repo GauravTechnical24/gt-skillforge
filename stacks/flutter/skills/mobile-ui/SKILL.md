@@ -41,4 +41,12 @@ Labels/semantics on every interactive and image element; touch targets ≥48dp (
 - Safe areas and keyboard insets everywhere; edge-to-edge on Android 15+.
 - Material in Flutter 3.50+: bundled Material/Cupertino is deprecated in favor of `material_ui` / `cupertino_ui`; check the project's `pubspec.yaml` before adding imports (`dart fix --apply --code=migrate_design_widgets`).
 
-Read `references/foldables-and-adaptive.md` for code in Flutter, Compose and SwiftUI.
+Flutter specifics: flutter-adaptive (layout, panes, hinge), flutter-theming (tokens), flutter-a11y-i18n, flutter-animation, flutter-forms.
+
+## References
+
+| File | Read when |
+|---|---|
+| `references/foldables-and-adaptive.md` | cross-platform foldable guidance with Flutter, Compose and SwiftUI code |
+| `references/components-and-states.md` | screen states, lists, dialogs, sheets, feedback, search/filter components |
+| `references/ui-review-checklist.md` | reviewing a screen or release: 12-point pass, platform conventions, QA matrix |

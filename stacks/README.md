@@ -7,8 +7,8 @@ Each folder is one language or framework with its own README, starter `AGENTS.md
 
 | Stack | What it covers | Skills | Idle tokens |
 |---|---|---:|---:|
-| [`android`](android/README.md) | Jetpack Compose UI, ViewModel and Hilt architecture, Room, Gradle with version catalogs, R8 and Play release | 4 | 163 |
-| [`flutter`](flutter/README.md) | Feature-first Flutter apps with Riverpod, Material 3 and adaptive layouts (phones, tablets, foldables), plus the full mobile delivery loop: discover, plan, build, test, perf, security, release | 16 | 609 |
+| [`android`](android/README.md) | Jetpack Compose UI, ViewModel and Hilt architecture, Room, Gradle with version catalogs, R8 and Play release | 9 | 417 |
+| [`flutter`](flutter/README.md) | Feature-first Flutter apps with Riverpod, Material 3 and adaptive layouts (phones, tablets, foldables), plus the full mobile delivery loop: discover, plan, build, test, perf, security, release | 34 | 1482 |
 | [`ios`](ios/README.md) | SwiftUI screens, Swift 6 concurrency, SwiftData and Core Data, privacy manifests and App Store release | 4 | 162 |
 | [`react-native`](react-native/README.md) | New-Architecture React Native with Expo: Router, native modules, performance and EAS builds | 5 | 204 |
 
@@ -16,7 +16,7 @@ Each folder is one language or framework with its own README, starter `AGENTS.md
 
 | Stack | What it covers | Skills | Idle tokens |
 |---|---|---:|---:|
-| [`html-css`](html-css/README.md) | Semantic, accessible HTML and modern CSS: layout, container queries, cascade layers, Tailwind 4, responsive design | 3 | 120 |
+| [`html-css`](html-css/README.md) | Semantic, accessible HTML, forms, SEO and performance; modern CSS: layers, container queries, view transitions, design tokens, Tailwind 4 | 6 | 281 |
 | [`nextjs`](nextjs/README.md) | Next.js 16 App Router: Server Components, Cache Components, Server Actions, route handlers, proxy and deployment | 2 | 92 |
 | [`react`](react/README.md) | React 19.2 with the Compiler: components, hooks, state, data fetching and routing choices | 4 | 174 |
 | [`vite`](vite/README.md) | Vite 8 build tooling: config, environment variables, plugins, library mode, SSR basics and performance | 1 | 36 |
@@ -38,13 +38,13 @@ Each folder is one language or framework with its own README, starter `AGENTS.md
 | [`dotnet`](dotnet/README.md) | C# 14/15 on .NET 10 LTS and .NET 11: modern language use, ASP.NET Core, EF Core and xUnit/Testcontainers testing | 4 | 186 |
 | [`go`](go/README.md) | Go 1.26/1.27: idiomatic code, concurrency, net/http services, table-driven tests and tooling | 4 | 178 |
 | [`java`](java/README.md) | Java 21/25/27: records, sealed types, virtual threads, JUnit 5 and Testcontainers, Maven and Gradle builds | 3 | 138 |
-| [`javascript`](javascript/README.md) | ES2025+ JavaScript, async patterns, DOM and browser APIs, and Vitest/Playwright testing | 2 | 76 |
+| [`javascript`](javascript/README.md) | ES2025+ JavaScript: modules, async, errors, browser APIs, tooling/publishing, and Vitest/Playwright testing with CI gates | 4 | 188 |
 | [`kotlin`](kotlin/README.md) | Kotlin 2.4/2.5: idioms, coroutines and Flow, Ktor servers, testing with runTest and Turbine | 3 | 144 |
 | [`node`](node/README.md) | Node.js 26 LTS runtime practice, project layout, errors, config, observability and REST API design | 3 | 120 |
 | [`php`](php/README.md) | PHP 8.4-8.6: strict types, enums, readonly, PDO security, Composer, PHPStan and PHPUnit/Pest | 2 | 85 |
 | [`python`](python/README.md) | Modern Python 3.14/3.15: typing, errors, async, pytest, uv packaging, ruff and type checking | 3 | 134 |
 | [`rust`](rust/README.md) | Rust 1.100 (edition 2024): ownership, error handling, tokio/axum services, Cargo workspaces, testing and supply-chain checks | 3 | 135 |
-| [`typescript`](typescript/README.md) | Strict TypeScript: tsconfig, narrowing, generics, runtime validation at boundaries and migration from JavaScript | 2 | 88 |
+| [`typescript`](typescript/README.md) | Strict TypeScript 6/7: tsconfig, native compiler migration, project references, type-level patterns, runtime validation and library authoring | 3 | 150 |
 
 ## Databases and BaaS
 

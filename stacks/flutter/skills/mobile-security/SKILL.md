@@ -29,4 +29,12 @@ Client state is never proof. Server verifies receipts/webhooks; UI shows pending
 
 Findings ranked blocker/major/minor with `path:line`, impact, concrete fix. Do not claim "secure"; list what was checked and what was not.
 
-Read `references/security.md` for threat model details and platform specifics.
+
+## References
+
+| File | Read when |
+|---|---|
+| `references/security.md` | threat model, platform review lists, security test checklist |
+| `references/masvs-testing.md` | MASVS mapping, test tooling, evidence pack, CI security gates |
+| `references/storage-network-crypto.md` | secure storage, pinning, biometrics, crypto, WebView |
+| `references/hardening-resilience.md` | obfuscation, R8, root detection, Play Integrity/App Attest |

@@ -22,6 +22,12 @@ description: Use for Kotlin, Jetpack Compose, Gradle/AGP, AndroidManifest, permi
 ./gradlew :app:connectedDebugAndroidTest
 ```
 
-## References (open only when needed)
+## References
 
-`references/versions.md` · `references/details.md` full Android 17 changes and Flutter android/ notes · `references/cheatsheet.md`
+| File | Read when |
+|---|---|
+| `references/versions.md` | exact toolchain, SDK and policy versions |
+| `references/details.md` | Android 17 changes, Compose rules, Flutter android/ notes |
+| `references/cheatsheet.md` | version catalog, adb, manifest, Play checks |
+| `references/flutter-android-integration.md` | editing android/ in Flutter: manifest, deep links, edge-to-edge, background work, add-to-app |
+| `references/kotlin-compose-patterns.md` | native Kotlin/Compose, ViewModel, coroutines, adaptive UI, tests |
