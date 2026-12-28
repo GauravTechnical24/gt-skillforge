@@ -5,8 +5,8 @@ Python 3 (for the installer), Git, and one or more supported AI tools. Your own 
 
 ## 2. Get the kit
 ```bash
-git clone https://github.com/<you>/dev-skills-kit.git
-cd dev-skills-kit
+git clone https://github.com/GauravTechnical24/gt-skillforge.git
+cd gt-skillforge
 python3 scripts/install.py --list          # all stacks and skills with token estimates
 ```
 

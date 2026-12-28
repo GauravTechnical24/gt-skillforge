@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""dev-skills-kit installer. Cross-platform (macOS/Linux/Windows), standard library only.
+"""GT SkillForge (gt-skillforge) installer. Cross-platform (macOS/Linux/Windows), standard library only.
 
 Each folder in stacks/ is one language or framework and works on its own.
 common/ (workflow skills + core AGENTS.md) is added unless you pass --no-common.
@@ -165,7 +165,7 @@ def main():
     ap.add_argument("--list", action="store_true")
     ap.add_argument("--detect", action="store_true", help="look at --target and suggest stacks")
     ap.add_argument("--auto", action="store_true", help="with --detect: install the detected stacks")
-    ap.add_argument("--version", action="version", version=f"dev-skills-kit {VERSION}")
+    ap.add_argument("--version", action="version", version=f"gt-skillforge {VERSION}")
     a = ap.parse_args()
 
     stacks, common = discover()

@@ -1,7 +1,6 @@
 <div align="center">
 
-<!-- Rename "dev-skills-kit" & "<you>" below once you pick your final GT brand name and GitHub repo URL -->
-# ⚡ dev-skills-kit
+# ⚡ GT SkillForge
 
 **Modular instructions and skills that teach any AI coding agent how to build with *your* stack — without burning tokens.**
 
@@ -48,7 +47,7 @@ You get senior-level checklists, version-accurate guardrails, and review gates �
 
 ```bash
 # 1. Clone the kit
-git clone https://github.com/<you>/dev-skills-kit.git && cd dev-skills-kit
+git clone https://github.com/GauravTechnical24/gt-skillforge.git && cd gt-skillforge
 
 # 2. Auto-detect your project's stacks (preview only)
 python3 scripts/install.py --detect --target /path/to/your/project
@@ -160,7 +159,7 @@ A matched `SKILL.md` body adds ~300–900 tokens only when needed. More habits: 
 ## 📦 Repository layout
 
 ```text
-dev-skills-kit/
+gt-skillforge/
 ├── common/
 │   ├── AGENTS.md                 # Core engineering rules (~655 tokens)
 │   ├── skills/                   # 7 universal workflow skills
