@@ -1,0 +1,48 @@
+{
+  "name": "gt-skillforge",
+  "version": "2.1.0-dev",
+  "description": "Modular, token-efficient skills and AGENTS.md rules for 29 stacks — works with Claude Code, Codex, Cursor, Copilot, Antigravity, Gemini CLI, Windsurf, and more.",
+  "type": "module",
+  "bin": {
+    "gt-skillforge": "./bin/cli.mjs"
+  },
+  "files": [
+    "assets/",
+    "bin/",
+    "common/",
+    "stacks/",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node ./bin/cli.mjs",
+    "list": "node ./bin/cli.mjs --list"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/GauravTechnical24/gt-skillforge.git"
+  },
+  "homepage": "https://github.com/GauravTechnical24/gt-skillforge#readme",
+  "bugs": {
+    "url": "https://github.com/GauravTechnical24/gt-skillforge/issues"
+  },
+  "keywords": [
+    "ai-coding",
+    "vibe-coding",
+    "agent-skills",
+    "agents-md",
+    "claude-code",
+    "cursor",
+    "codex",
+    "copilot",
+    "antigravity",
+    "gemini-cli",
+    "windsurf",
+    "developer-tools"
+  ],
+  "author": "GauravTechnical24",
+  "license": "MIT"
+}

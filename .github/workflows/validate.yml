@@ -10,14 +10,27 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "lts/*"
       - name: Validate skills and token budget
         run: python3 scripts/validate.py .
-      - name: Installer smoke test
+      - name: Python installer smoke test
         run: |
-          mkdir -p /tmp/proj
-          python3 scripts/install.py --stacks python,fastapi,nextjs --tools agents,claude --instructions --templates --target /tmp/proj
-          test -f /tmp/proj/.agents/skills/fastapi-core/SKILL.md
-          test -f /tmp/proj/.agents/skills/nextjs/SKILL.md
-          test ! -e /tmp/proj/.agents/skills/go-core
-          test -f /tmp/proj/AGENTS.md
-          test -f /tmp/proj/CLAUDE.md
+          mkdir -p /tmp/proj-py
+          python3 scripts/install.py --stacks python,fastapi,nextjs --tools agents,claude --instructions --templates --target /tmp/proj-py
+          test -f /tmp/proj-py/.agents/skills/fastapi-core/SKILL.md
+          test -f /tmp/proj-py/.agents/skills/nextjs/SKILL.md
+          test ! -e /tmp/proj-py/.agents/skills/go-core
+          test -f /tmp/proj-py/AGENTS.md
+          test -f /tmp/proj-py/CLAUDE.md
+      - name: Node CLI smoke test
+        run: |
+          mkdir -p /tmp/proj-node
+          node bin/cli.mjs --version
+          node bin/cli.mjs --stacks python,fastapi,nextjs --tools agents,claude --instructions --templates --target /tmp/proj-node
+          test -f /tmp/proj-node/.agents/skills/fastapi-core/SKILL.md
+          test -f /tmp/proj-node/.agents/skills/nextjs/SKILL.md
+          test ! -e /tmp/proj-node/.agents/skills/go-core
+          test -f /tmp/proj-node/AGENTS.md
+          test -f /tmp/proj-node/CLAUDE.md
