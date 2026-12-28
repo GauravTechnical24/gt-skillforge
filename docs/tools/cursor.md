@@ -7,8 +7,9 @@
 
 ```bash
 python3 scripts/install.py --stacks react,vite,typescript --tools agents --instructions --target .
-(`agents` alone is enough; add `cursor` to also write `.cursor/skills`.)
 ```
+
+(`agents` alone is enough; add `cursor` to also write `.cursor/skills`.)
 
 Choose stacks from [`stacks/README.md`](../../stacks/README.md). The common workflow skills are added automatically.
 

@@ -7,8 +7,9 @@
 
 ```bash
 python3 scripts/install.py --stacks react,typescript --tools windsurf --instructions --target .
-(No verified user-level path: install per project.)
 ```
+
+(No verified user-level path: install per project.)
 
 Choose stacks from [`stacks/README.md`](../../stacks/README.md). The common workflow skills are added automatically.
 

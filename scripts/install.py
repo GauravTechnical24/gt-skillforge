@@ -12,9 +12,10 @@ Examples:
   python3 scripts/install.py --skills nextjs,dev-security --no-common --tools agents
   python3 scripts/install.py --uninstall --stacks react --tools agents
 """
-import argparse, json, re, shutil, signal, sys
+import argparse, json, re, shlex, shutil, signal, sys
 from pathlib import Path
 
+VERSION = "2.1.0-dev"
 KIT = Path(__file__).resolve().parent.parent
 HOME = Path.home()
 
@@ -32,7 +33,7 @@ SKILL_DIRS = {
 GLOBAL_INSTRUCTIONS = {
     "codex": HOME / ".codex/AGENTS.md",
     "claude": HOME / ".claude/CLAUDE.md",
-    "antigravity": HOME / ".gemini/AGENTS.md",
+    "antigravity": HOME / ".gemini/AGENTS.md",  # verify against your Antigravity version (~/.gemini/config/)
 }
 # project marker -> stacks to suggest
 MARKERS = [
@@ -49,9 +50,14 @@ MARKERS = [
 PKG_DEPS = {"react": "react", "react-native": "react-native", "expo": "react-native", "next": "nextjs",
             "vite": "vite", "express": "express", "typescript": "typescript",
             "@supabase/supabase-js": "supabase", "firebase": "firebase", "pg": "postgres",
-            "mysql2": "mysql", "better-sqlite3": "sqlite"}
+            "mysql2": "mysql", "better-sqlite3": "sqlite",
+            "@prisma/client": "sql", "prisma": "sql", "drizzle-orm": "sql", "typeorm": "sql", "sequelize": "sql"}
 TEXT_DEPS = {"fastapi": "fastapi", "django": "django", "spring-boot": "spring-boot",
-             "org.springframework.boot": "spring-boot", "io.ktor": "kotlin", "laravel/framework": "laravel"}
+             "org.springframework.boot": "spring-boot", "io.ktor": "kotlin", "laravel/framework": "laravel",
+             "psycopg": "postgres", "psycopg2": "postgres", "asyncpg": "postgres",
+             "pymysql": "mysql", "mysqlclient": "mysql", "sqlalchemy": "sql", "sqlmodel": "sql"}
+MONO_SKIP = {".git", "node_modules", "dist", "build", ".next", ".dart_tool", "venv", ".venv", "__pycache__"}
+FRONTEND_DEPS = {"react", "next", "vite", "vue", "svelte", "@angular/core"}
 
 
 def discover():
@@ -60,9 +66,9 @@ def discover():
         if not d.is_dir():
             continue
         meta = json.loads((d / "stack.json").read_text()) if (d / "stack.json").exists() else {}
-        skills = sorted(s for s in (d / "skills").iterdir() if (s / "SKILL.md").exists())
+        skills = sorted(s for s in (d / "skills").iterdir() if s.is_dir() and (s / "SKILL.md").exists())
         stacks[d.name] = {"dir": d, "meta": meta, "skills": skills}
-    common = sorted(s for s in (KIT / "common/skills").iterdir() if (s / "SKILL.md").exists())
+    common = sorted(s for s in (KIT / "common/skills").iterdir() if s.is_dir() and (s / "SKILL.md").exists())
     return stacks, common
 
 
@@ -77,7 +83,7 @@ def meta_tokens(skill: Path) -> int:
     return (len(m.group(1)) + len(d.group(1))) // 4 if m and d else 40
 
 
-def detect(target: Path, stacks):
+def _detect_dir(target: Path, stacks):
     found = []
 
     def add(names):
@@ -96,7 +102,7 @@ def detect(target: Path, stacks):
             for dep, st in PKG_DEPS.items():
                 if dep in deps:
                     add([st])
-            if deps and "react" not in deps and "next" not in deps:
+            if "express" in deps or (deps and not any(x in deps for x in FRONTEND_DEPS)):
                 add(["node"])
         except Exception:
             pass
@@ -107,7 +113,41 @@ def detect(target: Path, stacks):
             for needle, st in TEXT_DEPS.items():
                 if needle in text:
                     add([st])
+    # Drop redundant javascript suggestion when TypeScript is detected
+    if "typescript" in found and "javascript" in found:
+        found.remove("javascript")
+    # Drop generic sql when a specific SQL engine is already detected
+    if "sql" in found and any(db in found for db in ("postgres", "mysql", "sqlite", "supabase")):
+        found.remove("sql")
     return found
+
+
+def detect(target: Path, stacks):
+    found = _detect_dir(target, stacks)
+    sources = []
+    if found:
+        return found, sources
+    # Shallow monorepo fallback (depth 1-2: e.g. frontend/, apps/web, packages/api)
+    candidates = []
+    for child in sorted(target.iterdir()):
+        if not child.is_dir() or child.name in MONO_SKIP or child.name.startswith("."):
+            continue
+        candidates.append(child)
+        for sub in sorted(child.iterdir()):
+            if sub.is_dir() and sub.name not in MONO_SKIP and not sub.name.startswith("."):
+                candidates.append(sub)
+    for c in candidates:
+        sub_found = _detect_dir(c, stacks)
+        if sub_found:
+            sources.append(str(c.relative_to(target)))
+            for n in sub_found:
+                if n not in found:
+                    found.append(n)
+    if "typescript" in found and "javascript" in found:
+        found.remove("javascript")
+    if "sql" in found and any(db in found for db in ("postgres", "mysql", "sqlite", "supabase")):
+        found.remove("sql")
+    return found, sources
 
 
 def main():
@@ -125,6 +165,7 @@ def main():
     ap.add_argument("--list", action="store_true")
     ap.add_argument("--detect", action="store_true", help="look at --target and suggest stacks")
     ap.add_argument("--auto", action="store_true", help="with --detect: install the detected stacks")
+    ap.add_argument("--version", action="version", version=f"dev-skills-kit {VERSION}")
     a = ap.parse_args()
 
     stacks, common = discover()
@@ -143,12 +184,15 @@ def main():
     if a.detect:
         if not target.is_dir():
             sys.exit(f"Target directory does not exist: {target}")
-        found = detect(target, stacks)
+        found, sources = detect(target, stacks)
         if not found:
             print("No known project files found. Pick stacks by hand: --list")
             return 0
-        print("Detected stacks:", ", ".join(found))
-        print(f"Suggested: python3 scripts/install.py --stacks {','.join(found)} --tools agents,claude --instructions --target {target}")
+        if sources:
+            print(f"Detected stacks (from subfolders {', '.join(sources)}):", ", ".join(found))
+        else:
+            print("Detected stacks:", ", ".join(found))
+        print(f"Suggested: python3 scripts/install.py --stacks {','.join(found)} --tools agents,claude --instructions --target {shlex.quote(str(target))}")
         if not a.auto:
             return 0
         a.stacks = ",".join(found)
@@ -193,13 +237,19 @@ def main():
         if d not in dests:
             dests.append(d)
 
+    if not dests:
+        print("Nothing to do: none of the selected tools have a supported path for this scope.")
+        return 1
+
     verb = "remove" if a.uninstall else "install"
+    removed = 0
     for d in dests:
         for name, src in selected.items():
             out = d / name
             if a.uninstall:
                 if out.exists():
                     print(f"[{verb}] {out}")
+                    removed += 1
                     if not a.dry_run:
                         shutil.rmtree(out)
                 continue
@@ -209,7 +259,15 @@ def main():
             if out.exists():
                 shutil.rmtree(out)
             shutil.copytree(src, out, ignore=shutil.ignore_patterns("__pycache__", ".DS_Store"))
-    if not a.uninstall:
+        if a.uninstall and not a.dry_run and d.is_dir() and not any(d.iterdir()):
+            d.rmdir()
+    if a.uninstall:
+        print(f"Removed {removed} skill folder(s).")
+        if a.scope == "project":
+            kept = [p for p in ("AGENTS.md", "CLAUDE.md", ".ai/templates") if (target / p).exists()]
+            if kept:
+                print(f"Kept (remove manually if desired): {', '.join(kept)}")
+    else:
         idle = sum(meta_tokens(s) for s in selected.values())
         print(f"{len(selected)} skills x {len(dests)} location(s). Idle cost ~{idle} tokens per tool (names + descriptions only).")
 
