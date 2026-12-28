@@ -1,14 +1,24 @@
 # Setup guide
 
 ## 1. Prerequisites
-Python 3 (for the installer), Git, and one or more supported AI tools. Your own language toolchains (Node, Flutter, Go, ...) are only needed for your project.
+Either **Node.js ≥18** (for `npx`) **or Python 3** (for `scripts/install.py`), plus one or more supported AI tools. Git is only needed if you clone the repo. Your own language toolchains (Node, Flutter, Go, ...) are only needed for your project.
 
-## 2. Get the kit
+## 2. Run via npm/npx **or** clone for Python
+
+**Option A — npm / npx (no clone, no Python):**
+```bash
+npx github:GauravTechnical24/gt-skillforge --list
+npx github:GauravTechnical24/gt-skillforge --detect --target /path/to/project
+```
+
+**Option B — Python 3:**
 ```bash
 git clone https://github.com/GauravTechnical24/gt-skillforge.git
 cd gt-skillforge
 python3 scripts/install.py --list          # all stacks and skills with token estimates
 ```
+
+Both CLIs accept the exact same flags below.
 
 ## 3. Choose a scope
 
