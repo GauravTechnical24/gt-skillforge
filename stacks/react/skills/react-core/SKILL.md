@@ -1,18 +1,40 @@
 ---
 name: react-core
-description: Use for React 19 components and hooks: state, effects, Actions, forms, Suspense, Server Components basics, React Compiler, performance, testing.
+description: Use for React 19.2 components and hooks: state placement, effects and useEffectEvent, Server vs Client Components, Actions, Suspense, React Compiler 1.0 setup and rules.
 ---
 
 # React 19
 
-Baseline: React 19.2.x (19.3 features ship inside Next.js 16.4 / RN 0.88: verify before depending on them). See `references/versions.md`.
+Baseline: React 19.2.x with React Compiler 1.0. 19.3 features ship inside some frameworks: verify before depending on them (`references/versions.md`).
 
-- Components are pure functions of props/state; no side effects, mutation or non-idempotent work during render.
-- **State:** lift only as high as needed; derive values instead of syncing state; `useReducer` for multi-field transitions; context for rarely-changing values (split contexts, memoize value).
-- **Effects are for synchronizing with external systems** (subscriptions, DOM APIs, timers), not for deriving state or fetching in new code. Always clean up. `useEffectEvent` (19.2) for non-reactive callbacks inside effects. Keys: stable ids, never array index for dynamic lists.
-- **Data:** fetch in the framework (loaders/server components) or TanStack Query; `use(promise)` with `Suspense` + error boundaries; avoid waterfalls.
-- **Forms/Actions:** `<form action={fn}>`, `useActionState`, `useFormStatus`, `useOptimistic`; validate on the server too.
-- **React Compiler 1.0** (stable): removes most manual `useMemo/useCallback/memo`; enable through the build plugin, fix `eslint-plugin-react-hooks` v6 violations first (it skips violating components). Don't add memoization speculatively.
-- `<Activity>` (19.2) to hide UI while preserving state; `ref` as a normal prop (no `forwardRef` in new code).
-- **Server Components:** default on the server; add `"use client"` only for interactivity/browser APIs; never import server-only code or secrets into client modules (`server-only` package); props crossing the boundary must be serializable.
-- Accessibility: semantic HTML, labels, keyboard use; test with React Testing Library and an axe check. Patch React/RSC packages promptly: 2025-2026 had RSC security advisories.
+## Quick rules
+- Components are pure: no mutation, side effects or non-idempotent work (`Date.now()`, `Math.random()`) during render.
+- Derive values instead of syncing state; reset with `key`; `useReducer` for multi-field transitions; server data belongs to a query library or loader, filters to the URL.
+- Effects only synchronize with external systems (subscriptions, timers, DOM APIs); one purpose each, full dependency list, cleanup always. `useEffectEvent` (19.2) for non-reactive reads inside effects, never passed to children.
+- External stores via `useSyncExternalStore`; browser values never read during render of SSR'd components.
+- `ref` is a normal prop (no `forwardRef` in new code); context via `use(Ctx)`/`<Ctx value>`; stable ids with `useId`; keys are stable ids, not indexes.
+- `use(promise)` needs a promise created outside the consuming client component, inside `Suspense` + an error boundary.
+- Server Components by default; `"use client"` only on interactive leaves; props crossing the boundary are serializable DTOs without secrets; data modules import `server-only`.
+- Every Server Function is a public endpoint: validate input, authenticate, authorize per resource.
+- Transitions (`useTransition`, `useDeferredValue`) keep input responsive; `<Activity>` preserves hidden UI state.
+- Forms: `<form action>`, `useActionState`, `useFormStatus` (inside the form), `useOptimistic` (see react-forms-ui).
+- React Compiler: fix `eslint-plugin-react-hooks` v6 violations first (violating components are silently skipped), enable via the build plugin, keep legacy memoization until verified, no speculative `useMemo/useCallback/memo`.
+- Patch React and RSC packages promptly: 2025-2026 had RSC security advisories.
+- Never define components inside components; accessible semantic elements; tests per react-testing.
+
+## Decision table
+| Need | Use |
+|---|---|
+| Value from props/state | compute in render |
+| Subscribe to browser/external source | `useSyncExternalStore` |
+| Slow update, keep UI responsive | `useTransition` / `useDeferredValue` |
+| Tab/wizard keeping state | `<Activity>` |
+| Fetch data | framework loader/Server Component/query library |
+
+## References
+| File | Read when |
+|---|---|
+| `references/server-client-components.md` | placing `"use client"`/`"use server"`, props across the boundary, server-only code, hydration errors |
+| `references/hooks-effects-state.md` | state placement, removing effects, `useEffectEvent`, stale closures, refs, context |
+| `references/react-compiler.md` | enabling the Compiler, lint rules, opt-outs, verifying it works |
+| `references/versions.md` | release dates and 19.3 status |

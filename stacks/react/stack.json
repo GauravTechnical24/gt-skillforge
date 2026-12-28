@@ -1,21 +1,26 @@
 {
   "title": "React",
   "category": "frontend",
-  "summary": "React 19.2 with the Compiler: components, hooks, state, data fetching and routing choices.",
-  "verified": "2026-12-22",
+  "summary": "React 19.2 with the Compiler: Server/Client Components, hooks, data, forms, performance, testing, accessibility and routing choices.",
+  "verified": "2026-12-27",
   "versions": [
-    "React 19.2.x (19.2.8 on 2026-07-21); React Compiler 1.0",
+    "React 19.2.x (19.2.8 on 2026-07-21); React Compiler 1.0 (2025-10-07)",
     "React 19.3 stable status not verified",
-    "React Router v8.0.0 (2026-06-17; `react-router-dom` removed); TanStack Start 1.0 (2026-10-13, needs Vite 8)"
+    "React Router v8 (2026-06-17; `react-router-dom` removed; needs Node 22.22+ and React 19.2.7+); TanStack Start 1.0 (2026-10-13, needs Vite 8)",
+    "TanStack Query v5, Zustand 5, React Hook Form 7, zod 4, Testing Library 16, MSW 2 (verify)"
   ],
   "sources": [
     "https://react.dev/blog",
-    "https://reactrouter.com",
-    "https://tanstack.com/start"
+    "https://react.dev/learn/react-compiler",
+    "https://reactrouter.com/upgrading/v7",
+    "https://tanstack.com/start/latest/docs/framework/react/guide/server-functions",
+    "https://vite.dev/blog/announcing-vite8"
   ],
   "prompts": [
     "Refactor this component tree: remove needless effects and memoization.",
-    "Add TanStack Query data fetching with optimistic updates."
+    "Add TanStack Query data fetching with optimistic updates.",
+    "Profile why typing in this form lags and fix it.",
+    "Make this dialog and form accessible and add tests."
   ],
   "pairs_with": [
     "typescript",

@@ -1,18 +1,23 @@
 {
   "title": "Vite",
   "category": "frontend",
-  "summary": "Vite 8 build tooling: config, environment variables, plugins, library mode, SSR basics and performance.",
-  "verified": "2026-12-22",
+  "summary": "Vite 8 build tooling: config, env, build tuning, Rolldown migration, plugins and SSR, library mode and Vitest.",
+  "verified": "2026-12-27",
   "versions": [
-    "Vite 8.1 (Rolldown-based; Node 20.19+ or 22.12+)"
+    "Vite 8.1 (Rolldown + Oxc + Lightning CSS; Node 20.19+ or 22.12+; build.target baseline-widely-available = Chrome/Edge 111, Firefox 114, Safari 16.4)",
+    "@vitejs/plugin-react v6 (Oxc refresh); Vitest 4.x pairing (verify)"
   ],
   "sources": [
-    "https://vite.dev/blog",
-    "https://vite.dev/guide/"
+    "https://vite.dev/blog/announcing-vite8",
+    "https://vite.dev/guide/migration",
+    "https://vite.dev/guide/",
+    "https://vitest.dev"
   ],
   "prompts": [
     "Set up path aliases, env typing and a proxy for this Vite app.",
-    "Why is my production bundle large? Analyse and split it."
+    "Why is my production bundle large? Analyse and split it.",
+    "Upgrade this project from Vite 7 to Vite 8 and fix deprecated options.",
+    "Build this component set as an npm library with Vite and test the packed artifact."
   ],
   "pairs_with": [
     "react",

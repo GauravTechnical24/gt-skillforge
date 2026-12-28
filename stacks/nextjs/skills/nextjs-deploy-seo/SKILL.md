@@ -1,37 +1,36 @@
 ---
 name: nextjs-deploy-seo
-description: Use when deploying or tuning a Next.js 16 app: caching and revalidation, metadata/SEO, images, fonts, env vars, self-hosting vs Vercel, standalone output, security headers and monitoring.
+description: Use when deploying or hardening a Next.js 16 app: Docker standalone, Vercel vs self-hosting, proxy/CDN streaming, metadata and SEO, next/image and next/font, security headers, CSP and env vars.
 ---
-# Next.js deployment, caching and SEO
 
-## Caching model (Next.js 16)
-Next 16 centers on **Cache Components**: rendering is dynamic by default and you opt into caching explicitly (cache directives/APIs described in the official docs for your exact minor). Read the current caching guide before changing cache behavior; do not rely on Next 14/15 implicit-cache knowledge. Rules of thumb:
-- Cache stable, shared data; keep per-user data dynamic and never cache it in a shared cache.
-- Revalidate on writes: invalidate by tag/path from Server Actions after mutations.
-- Request-time APIs (`cookies()`, `headers()`, `params`, `searchParams`) are async: `await` them, and they make a segment dynamic.
-- Verify behavior with `next build` output and by reloading in production mode (`next start`), not only `next dev`.
+# Next.js deployment, SEO and security
 
-## Metadata and SEO
-- Export `metadata` / `generateMetadata` per route (title template, description, canonical, Open Graph, Twitter, `robots`), `app/sitemap.ts`, `app/robots.ts`, `opengraph-image`. One `h1` per page; real links via `<Link>`; correct `notFound()` 404s and `redirect()`s; JSON-LD in a `<script type="application/ld+json">`.
-- Don't let preview/staging be indexed (`robots` noindex there, auth in front).
+## Quick rules
+- Pick the target against required features (Cache Components, proxy, handlers); static export supports none of the server features.
+- Self-host with `output: "standalone"`: multi-stage image, non-root user, copy `.next/standalone`, `.next/static`, `public`, `HOSTNAME=0.0.0.0`, health check, pinned base image, no secrets in layers.
+- `NEXT_PUBLIC_*` is inlined at build and public: never secrets, never per-deploy runtime values. Server secrets live in a `server-only` module validated at startup (zod); `.env*` files with secrets are never committed.
+- Reverse proxy/CDN: disable response buffering so streaming works, forward `Host`/`X-Forwarded-*` (Server Action Origin check), cache `/_next/static/*` immutable, never cache personalised HTML.
+- Multiple instances need a shared cache handler (Redis) and tag-invalidation coordination; run DB migrations as a separate backward-compatible step.
+- Graceful shutdown on SIGTERM, liveness and readiness endpoints, heap limit below the container limit.
+- Metadata: `metadataBase`, title template, `generateMetadata` sharing a cached loader with the page, canonical, Open Graph images; `sitemap.ts`, `robots.ts`; non-production gets `noindex` plus auth.
+- Real status codes: `notFound()` 404, `permanentRedirect()` 308; one `h1`; links via `<Link>`; JSON-LD escaped (`<` as `\u003c`).
+- `next/image`: `alt`, dimensions or `fill` + `sizes`, one `priority` image per route, strict `remotePatterns`; `next/font` self-hosted with CSS variables.
+- Security headers via `headers()`: HSTS, nosniff, Referrer-Policy, frame protection, Permissions-Policy; CSP report-only first, nonce via `proxy.ts` only when dynamic rendering is acceptable.
+- Guard SSRF (allowlist hosts, block private ranges), open redirects (relative paths only), XSS sinks; rate-limit auth and mutation endpoints.
+- Keep Next and React on the latest patch; `npm audit` and image scan in CI.
+- Release gate: lint, `tsc`, tests, `next build`, route table reviewed for unexpected dynamic/static, preview smoke test, rollback plan.
 
-## Assets
-`next/image` with explicit `width`/`height` or `fill` + `sizes`, `priority` only for the LCP image, remote hosts allow-listed (`images.remotePatterns`); `next/font` self-hosts fonts and removes layout shift; avoid large client bundles: keep `"use client"` at leaves, dynamic import heavy widgets, inspect with the bundle analyzer.
+## Decision table
+| Situation | Choose |
+|---|---|
+| Zero-ops with previews | Vercel |
+| Kubernetes/ECS/Cloud Run | Docker standalone |
+| Provider-native hosting | official adapter (verify feature parity) |
+| Fully static marketing site | `output: "export"` |
 
-## Environment and secrets
-- `NEXT_PUBLIC_*` is inlined into the browser bundle and is **public**. Server secrets only in server-only modules (`import "server-only"`). Validate env at startup (zod). Separate values per environment; never commit `.env*` with secrets.
-
-## Security
-Authenticate and authorize inside every Server Action, route handler and data-access function (not just in the proxy/layout); validate input with a schema; CSRF-safe actions (built-in Origin checks) but keep sensitive actions behind auth; security headers via `next.config` `headers()` (CSP with nonces if feasible, HSTS, `X-Content-Type-Options`, frame-ancestors); rate limit auth routes; keep Next/React patched (security advisories are frequent).
-
-## Deploy options
-- **Vercel**: zero-config; set env vars per environment, preview deployments protected, regions near the database.
-- **Self-host**: `output: "standalone"` and a multi-stage Docker image (non-root, copy `.next/standalone`, `static`, `public`), run `node server.js` behind a reverse proxy/CDN; set `HOSTNAME`/`PORT`; shared cache handler (Redis) when running multiple instances; health endpoint; graceful shutdown.
-- **Static export** (`output: "export"`) only if no server features are needed.
-- Database connections from serverless need pooling (pgbouncer/serverless driver).
-
-## Observability
-`instrumentation.ts` with OpenTelemetry, error tracking (Sentry), Web Vitals reporting (`useReportWebVitals`), structured server logs without PII.
-
-## Release checklist
-`npm run lint && npx tsc --noEmit && npm test && npm run build` · check route table for unexpected dynamic/static · env vars set in the target · images/fonts/metadata verified · rollback plan.
+## References
+| File | Read when |
+|---|---|
+| `references/self-hosting-docker.md` | Dockerfile, proxy/CDN config, scaling, shutdown, CI/CD, Vercel notes |
+| `references/metadata-seo-images.md` | Metadata API, sitemap/robots, canonical/hreflang, JSON-LD, `next/image`, `next/font` |
+| `references/security-headers-env.md` | headers, CSP, env vars and secrets, SSRF/redirect/XSS review, rate limits |

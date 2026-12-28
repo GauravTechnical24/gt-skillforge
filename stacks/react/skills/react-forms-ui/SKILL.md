@@ -1,41 +1,36 @@
 ---
 name: react-forms-ui
-description: Use when building React forms and interactive UI: controlled/uncontrolled inputs, React Hook Form and zod, server actions forms, accessibility, optimistic UI, loading/error states and component APIs.
+description: Use when building React forms and UI: form Actions with useActionState/useOptimistic, React Hook Form + zod, validation UX, component API design, composition and headless UI libraries.
 ---
+
 # React forms and UI patterns
 
-## Forms
-- Pick one approach per project: **React 19 form actions** (`<form action={fn}>`, `useActionState`, `useFormStatus`, `useOptimistic`) for framework-integrated forms; **React Hook Form + zod** (`zodResolver`) for complex client-side forms. Do not hand-roll state for every field in big forms.
-- Uncontrolled inputs (read at submit through `FormData`) are simplest and fastest; use controlled inputs only when the UI must react to each keystroke.
-```tsx
-function Signup() {
-  const [state, action, pending] = useActionState(signupAction, { errors: {} });
-  return (
-    <form action={action} noValidate>
-      <label htmlFor="email">Email</label>
-      <input id="email" name="email" type="email" autoComplete="email"
-             aria-invalid={!!state.errors.email} aria-describedby="email-err" required />
-      <p id="email-err" role="alert">{state.errors.email}</p>
-      <button disabled={pending}>{pending ? "Saving..." : "Sign up"}</button>
-    </form>
-  );
-}
-```
-- **Validate twice**: client for UX, server for truth (same zod schema shared where possible). Never trust the client; authorize in the action/handler.
-- Accessibility: a visible `<label>` per input, error text linked with `aria-describedby`, `aria-invalid`, focus the first error after submit, `autoComplete` and correct `type`/`inputMode`, buttons are `<button>` (not clickable divs), disabled states do not hide errors.
-- Prevent double submits (pending state), keep user input on failure, show success and error clearly, support Enter to submit.
+## Quick rules
+- One form approach per project: React 19 Actions (`<form action>`, `useActionState`, `useFormStatus`, `useOptimistic`) for framework/server-function forms; React Hook Form + schema resolver for complex client forms (dynamic arrays, cross-field rules, wizards).
+- Prefer uncontrolled inputs read via `FormData`; controlled only when the UI reacts to each keystroke.
+- Same schema validates on client and server; the server is authoritative, authorizes the target resource and rate-limits.
+- `useFormStatus` must be rendered in a child inside the `<form>`; guard double submit with `aria-disabled` plus ignore; idempotency keys for payments.
+- React resets uncontrolled fields after a successful action: return `values` (never passwords) and set `defaultValue` to preserve input on failure.
+- Expected failures are returned as state; thrown errors reach the error boundary.
+- Optimistic UI via `useOptimistic` or the query library; reconcile with server state and handle failure.
+- Accessibility: visible labels (`useId` for ids), `aria-invalid` + `aria-describedby`, focus the first invalid field or an error summary after failed submit, `autoComplete`, correct `type`/`inputMode`, real `<button>`s.
+- Every data view has loading, empty, error and success states; `Suspense` + error boundaries at layout seams.
+- Component props: pass native props through (`React.ComponentProps<"button">`), union variants not boolean flags, controlled + uncontrolled (`value`/`onValueChange`/`defaultValue`), `ref` as a prop, `className` merged last.
+- Compose with children/slots/compound components; never define components inside components.
+- Use headless primitives (Radix, React Aria, Base UI) or native `dialog`/`popover` for overlays, menus, comboboxes; check React 19 support before adding.
+- Styling follows the repo (Tailwind + variants helper, CSS Modules, zero-runtime); expose `data-*` state attributes; tokens only.
+- Test with Testing Library: role/label queries, `userEvent`, one axe check per screen (see react-testing).
 
-## Async UI states
-Every data-driven view handles **loading, empty, error, success** (and partial/stale). Skeletons for layout stability; `Suspense` boundaries + error boundaries at meaningful seams; retry actions for recoverable errors. Optimistic updates (`useOptimistic` or the query library's `onMutate`) must roll back on failure and reconcile with the server response.
+## Decision table
+| Case | Use |
+|---|---|
+| Simple/medium form with server function | native Action |
+| Large dynamic client form | React Hook Form + zod |
+| Search/filter | uncontrolled input + URL params |
+| Overlay/menu/combobox | headless library or native |
 
-## Component API design
-- Small, focused components; props are the contract: required vs optional, discriminated-union props for variants, `children` for composition, `ComponentProps<"button">` spread for native attributes, `ref` as a prop in React 19.
-- Prefer composition (compound components, slots via props) over boolean-prop explosions. Lift state only as far as needed; colocate otherwise. Context for truly shared, low-frequency values.
-- Lists: stable keys (ids, not indexes, when order changes). Avoid derived state in `useState`: compute during render. Effects only for syncing with external systems (subscriptions, DOM APIs), not for data flow.
-- Styling: follow the repo (Tailwind, CSS Modules, CSS-in-JS); tokens for color/space; respect `prefers-reduced-motion` and color scheme.
-
-## Libraries
-Headless accessible primitives (Radix, React Aria, Base UI) for dialogs, menus, comboboxes instead of custom focus-trap code; date pickers and rich-text editors from maintained libraries. Check each for React 19 support before adding.
-
-## Testing
-React Testing Library: interact like a user (`userEvent`), query by role/label, assert on visible outcomes; test error and loading states; one accessibility check per screen (`jest-axe`/Playwright axe).
+## References
+| File | Read when |
+|---|---|
+| `references/forms-actions.md` | Actions, `useActionState`, optimistic UI, React Hook Form patterns, validation UX, security |
+| `references/component-patterns.md` | prop design, composition patterns, styling strategy, headless libraries, docs/tests |

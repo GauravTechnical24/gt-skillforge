@@ -1,18 +1,26 @@
 {
   "title": "Next.js",
   "category": "frontend",
-  "summary": "Next.js 16 App Router: Server Components, Cache Components, Server Actions, route handlers, proxy and deployment.",
-  "verified": "2026-12-22",
+  "summary": "Next.js 16 App Router: Server Components, Cache Components, Server Actions, proxy, auth, testing, observability and deployment.",
+  "verified": "2026-12-27",
   "versions": [
-    "Next.js 16.5 (2026-12-02): Cache Components, Turbopack default, `middleware.ts` deprecated in favour of `proxy.ts`"
+    "Next.js 16.5 (2026-12-02): Cache Components (`cacheComponents`), Turbopack default, `middleware.ts` deprecated in favour of `proxy.ts`, `revalidateTag(tag, profile)` two-argument form, `updateTag` for Server Actions",
+    "Node >= 20.9 (prefer 24/26 LTS); React 19.2"
   ],
   "sources": [
     "https://nextjs.org/blog",
-    "https://nextjs.org/docs"
+    "https://nextjs.org/docs",
+    "https://nextjs.org/docs/app/api-reference/directives/use-cache",
+    "https://nextjs.org/docs/app/api-reference/functions/revalidateTag",
+    "https://nextjs.org/docs/app/getting-started/proxy",
+    "https://nextjs.org/docs/app/guides/instrumentation",
+    "https://nextjs.org/docs/app/guides/migrating-to-cache-components"
   ],
   "prompts": [
     "Add a protected dashboard route with a Server Action and revalidation.",
-    "Migrate middleware.ts to proxy.ts."
+    "Migrate middleware.ts to proxy.ts.",
+    "Move this app from fetch caching to Cache Components with tags.",
+    "Containerize this Next.js app with standalone output and add health checks."
   ],
   "pairs_with": [
     "react",

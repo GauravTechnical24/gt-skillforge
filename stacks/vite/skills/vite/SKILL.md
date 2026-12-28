@@ -1,16 +1,31 @@
 ---
 name: vite
-description: Use for Vite projects: setup, config, env vars, aliases, plugins, build optimization, Vitest, Vite 8 (Rolldown) upgrades and troubleshooting.
+description: Use for Vite 8 projects: vite.config, env vars, aliases, dev proxy, production build tuning, code splitting, source maps, SPA hosting, and upgrading to Rolldown-based Vite 8.
 ---
 
-# Vite
+# Vite 8
 
-- **Version (checked 2026-12-22):** Vite 8.x (8.0 on 2026-03-12, 8.1 on 2026-06-23). Vite 8 replaces esbuild+Rollup with the single Rolldown bundler. Needs Node 20.19+ or 22.12+ (use current LTS; Node 20 is EOL). Production targets "Baseline Widely Available" browsers by default.
-- Create: `npm create vite@latest` (React: `react-ts` template); `@vitejs/plugin-react`; Tailwind v4 via `@tailwindcss/vite` (CSS-first config).
-- Config: `vite.config.ts` with `defineConfig`; aliases via `resolve.alias` mirrored in `tsconfig` `paths`; proxy API in dev (`server.proxy`) instead of CORS hacks.
-- **Env vars:** only `VITE_*` are exposed to client code and are public: never secrets. Types in `vite-env.d.ts`.
-- Build: `vite build` then `vite preview`; analyze bundle (e.g. rollup-plugin-visualizer-compatible tools); split routes with dynamic `import()`; keep large libs out of the entry chunk; set `build.target` only with a reason.
-- Testing: Vitest matching the Vite major (see Vitest compatibility table); share `vite.config` for aliases.
-- Upgrade: read the migration guide for the new major, update plugins in the same commit, run build + tests, compare bundle size. If a plugin breaks, check its Vite 8/Rolldown support before pinning older Vite.
-- SPA hosting needs a history-fallback rewrite to `index.html`; set long-cache headers for hashed assets.
-- Experimental `bundledDev` (8.1) is opt-in; don't enable in production workflows without need.
+Vite 8.x (8.0 on 2026-03-12, 8.1 on 2026-06-23) uses Rolldown as the single bundler, Oxc for transforms/minification, Lightning CSS for CSS minification. Needs Node 20.19+ or 22.12+ (Node 20 is EOL: prefer 24/26 LTS). ESM-only package.
+
+## Quick rules
+- Create with `npm create vite@latest`; React via `@vitejs/plugin-react` (v6 for Vite 8: Oxc refresh, no Babel); Tailwind 4 via `@tailwindcss/vite`.
+- Only `VITE_*` variables reach client code and they are public: never secrets. Type them in `vite-env.d.ts`, validate at startup, use runtime config for per-deploy values.
+- Mirror aliases in tsconfig `paths` and `resolve.alias` (or `resolve.tsconfigPaths`); proxy APIs with `server.proxy`, not CORS hacks.
+- Dev server is development-only: don't expose it publicly; set `server.allowedHosts` when proxied; stay on the latest Vite patch.
+- Use `build.rolldownOptions` (not `rollupOptions`); `esbuild` options become `oxc`; function-form `manualChunks` is deprecated in favour of Rolldown `codeSplitting`.
+- Default `build.target` is `baseline-widely-available` (Chrome 111, Edge 111, Firefox 114, Safari 16.4): change only with a documented support requirement.
+- Split by route with dynamic `import()`, lazy-load heavy widgets, analyze before adding libraries, dedupe React with `resolve.dedupe` if duplicated.
+- Hashed assets get `immutable` long caching, `index.html` is `no-cache`; keep old assets after deploys and handle `vite:preloadError` with a one-time reload.
+- `build.sourcemap: "hidden"`, upload to the error tracker, remove from the deployed output.
+- SPA hosting needs a history fallback to `index.html`; `vite preview` is not a production server.
+- Upgrade: read the migration guide for the new major, update plugins in the same PR, fix deprecation warnings, compare bundle size and behaviour; for big projects try `rolldown-vite` on Vite 7 first.
+- Check CJS default-import interop failures; `legacy.inconsistentCjsInterop` is only a temporary shim.
+- Experimental `bundledDev`/Full Bundle Mode is opt-in; keep it out of production workflows.
+- Plugins/SSR: vite-plugins-ssr. Library builds: vite-library-mode. Tests: vitest-testing.
+
+## References
+| File | Read when |
+|---|---|
+| `references/config-env-dev-server.md` | vite.config, env vars/modes, aliases, dev server/proxy/HMR, assets, recipes |
+| `references/build-optimization.md` | bundle analysis, code splitting, caching, source maps, hosting, build performance |
+| `references/vite8-migration.md` | upgrading to Vite 8, option renames, plugin API changes, verification |
