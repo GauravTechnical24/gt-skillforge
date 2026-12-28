@@ -19,7 +19,7 @@ Use `--tools` to pick your agents (`agents` covers Codex, Gemini CLI, Copilot, C
 |---|---|---:|---:|---:|
 | `api-design` | to design or review REST/JSON APIs: resources, status codes, pagination, errors, idempotency, versioning, auth, OpenAPI, rate limits. | 36 | 449 | - |
 | `node-testing-ci` | testing Node.js services and setting up CI: node:test or Vitest, supertest, mocking, coverage, TypeScript execution, Docker images, health checks and supply-chain checks. | 48 | 797 | - |
-| `nodejs` | Node.js services and tooling: LTS choice, ESM, config, async/streams, error handling, logging, graceful shutdown, dependency hygiene. | 36 | 473 | 143 |
+| `nodejs` | Node.js services and tooling: LTS choice, ESM, config, async/streams, error handling, logging, graceful shutdown, dependency hygiene. | 36 | 473 | 5328 |
 
 Token numbers are estimates (characters / 4). Only the idle column is always loaded; a body loads when the task matches; references load on demand.
 

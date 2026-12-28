@@ -4,7 +4,7 @@
 
 - Flutter and Dart deepened: 34 skills (was 18) and about 130 reference deep dives (about 175k tokens of on-demand material, 1.5k idle).
 - New Flutter skills: routing, forms, theming, adaptive and foldable layouts, accessibility and i18n, animation, networking, persistence and offline sync, auth, push, CI/CD, observability, web and desktop, Dart CLI and server, upgrade playbooks.
-- Other stacks are unchanged and are being deepened next.
+- Partly deepened: nextjs, react, vite, typescript, node. Not yet deepened: the other stacks.
 - Package versions in the Flutter references that could not be checked on pub.dev are marked `(verify)`.
 
 ## 2.0.0 (2026-12-23)

@@ -17,9 +17,9 @@ Each folder is one language or framework with its own README, starter `AGENTS.md
 | Stack | What it covers | Skills | Idle tokens |
 |---|---|---:|---:|
 | [`html-css`](html-css/README.md) | Semantic, accessible HTML, forms, SEO and performance; modern CSS: layers, container queries, view transitions, design tokens, Tailwind 4 | 6 | 281 |
-| [`nextjs`](nextjs/README.md) | Next.js 16 App Router: Server Components, Cache Components, Server Actions, route handlers, proxy and deployment | 2 | 92 |
-| [`react`](react/README.md) | React 19.2 with the Compiler: components, hooks, state, data fetching and routing choices | 4 | 174 |
-| [`vite`](vite/README.md) | Vite 8 build tooling: config, environment variables, plugins, library mode, SSR basics and performance | 1 | 36 |
+| [`nextjs`](nextjs/README.md) | Next.js 16 App Router: Server Components, Cache Components, Server Actions, proxy, auth, testing, observability and deployment | 6 | 302 |
+| [`react`](react/README.md) | React 19.2 with the Compiler: Server/Client Components, hooks, data, forms, performance, testing, accessibility and routing choices | 7 | 340 |
+| [`vite`](vite/README.md) | Vite 8 build tooling: config, env, build tuning, Rolldown migration, plugins and SSR, library mode and Vitest | 4 | 189 |
 
 ## Backend and frameworks
 
